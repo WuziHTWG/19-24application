@@ -1,6 +1,8 @@
+package main
+
 import upickle.default.*
 
-import scala.util.{Success, Failure, Try}
+import scala.util.{Failure, Success, Try}
 
 case class LegoSet(
     number: Int,
@@ -10,34 +12,44 @@ case class LegoSet(
 
 object Csv:
     def read(file: os.Path): Try[List[LegoSet]] =
-        Try {
-            val lines = os.read.lines(file)
-            require(lines.nonEmpty, "CSV ist leer")
+        if !os.exists(file) then return Failure(new error.InputFileNotFound(file))
 
-            val expectedHeader = "number,category,pieces"
-            require(
-                lines.head.trim == expectedHeader,
-                s"expected CSV-Header: $expectedHeader"
-            )
+        // Auslesen der CSV
+        val lines = Try(os.read.lines(file))
+            .recoverWith { case readError =>
+                Failure(new error.CsvReadFailed(file, readError.getMessage))
+            }
 
-            lines
-                .drop(1)
-                .filter(_.trim.nonEmpty)
-                .zipWithIndex
-                .map { case (line, index) =>
-                    line.split(",", -1) match
-                        case Array(number, category, pieces) =>
-                            LegoSet(
-                                number.trim.toInt,
-                                category.trim,
-                                pieces.trim.toInt
-                            )
-                        case fields =>
-                            throw IllegalArgumentException(
-                                s"Zeile ${index + 2}: erwartet 3 Felder, erhalten ${fields.length}"
-                            )
-                }
-                .toList
+        // Validierung und Umwandlung der gelesenen Zeilen
+        lines.flatMap { csvLines =>
+            Try {
+                val expectedHeader = "number,category,pieces"
+                if csvLines.isEmpty then throw new error.EmptyCsvFile()
+                if csvLines.head.trim != expectedHeader then throw new error.InvalidCsvHeader(expectedHeader)
+
+                csvLines
+                    .drop(1)
+                    .zipWithIndex
+                    .filter { case (line, _) => line.trim.nonEmpty }
+                    .map { case (line, index) =>
+                        val lineNumber = index + 2
+                        line.split(",", -1) match
+                            case Array(number, category, pieces) =>
+                                val parsedNumber = number.trim.toIntOption.getOrElse(
+                                    throw new error.InvalidNumber(lineNumber, "number", number.trim)
+                                )
+                                val parsedPieces = pieces.trim.toIntOption.getOrElse(
+                                    throw new error.InvalidNumber(lineNumber, "pieces", pieces.trim)
+                                )
+                                LegoSet(parsedNumber, category.trim, parsedPieces)
+                            case fields =>
+                                throw new error.InvalidCsvRow(
+                                    lineNumber,
+                                    s"Erwartet 3 Felder, erhalten ${fields.length}"
+                                )
+                    }
+                    .toList
+            }
         }
 
 object Json:
@@ -53,7 +65,18 @@ object Json:
 
     Csv.read(input) match
         case Success(sets) =>
-            Json.write(sets, output)
-            println(s"${sets.length} Sets nach ${output.last} geschrieben")
-        case Failure(error) =>
-            println(s"CSV: ${error.getMessage}")
+            Try(Json.write(sets, output)).recoverWith { case writeError =>
+                Failure(new error.JsonWriteFailed(output, writeError.getMessage))
+            } match
+                case Success(_) =>
+                    println(
+                        s"${ConsoleColors.GREEN}[success] ${sets.length} Sets nach ${output.last} geschrieben${ConsoleColors.RESET}"
+                    )
+                case Failure(writeError) =>
+                    println(
+                        s"${ConsoleColors.RED}[error] ${writeError.getClass.getSimpleName}: ${writeError.getMessage}${ConsoleColors.RESET}"
+                    )
+        case Failure(readError) =>
+            println(
+                s"${ConsoleColors.RED}[error] ${readError.getClass.getSimpleName}: ${readError.getMessage}${ConsoleColors.RESET}"
+            )
