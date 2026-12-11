@@ -68,20 +68,20 @@ object Json:
 
     Csv.read(input) match
         case Success(sets) =>
-            Try(Json.write(sets, output)).recoverWith { case writeError =>
-                Failure(new exception.JsonWriteFailed(output, writeError.getMessage))
+            Try(Json.write(sets, output)).recoverWith { case writeException =>
+                Failure(new exception.JsonWriteFailed(output, writeException.getMessage))
             } match
                 case Success(_) =>
                     println(
                         s"${ConsoleColors.GREEN}[success] ${sets.length} Sets nach ${output.last} geschrieben${ConsoleColors.RESET}"
                     )
-                case Failure(writeError) =>
+                case Failure(writeException) =>
                     println(
-                        s"${ConsoleColors.RED}[error] ${writeError.getClass.getSimpleName}: ${writeError.getMessage}${ConsoleColors.RESET}"
+                        s"${ConsoleColors.RED}[error] ${writeException.getClass.getSimpleName}: ${writeException.getMessage}${ConsoleColors.RESET}"
                     )
-        case Failure(readError) =>
+        case Failure(readException) =>
             println(
-                s"${ConsoleColors.RED}[error] ${readError.getClass.getSimpleName}: ${readError.getMessage}${ConsoleColors.RESET}"
+                s"${ConsoleColors.RED}[error] ${readException.getClass.getSimpleName}: ${readException.getMessage}${ConsoleColors.RESET}"
             )
 
     Json.read(output)
