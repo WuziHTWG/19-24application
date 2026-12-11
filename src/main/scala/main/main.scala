@@ -25,11 +25,11 @@ import scala.util.{Failure, Success, Try}
                     )
                 case Failure(writeException) =>
                     println(
-                        s"${ConsoleColors.RED}[error] ${writeException.getClass.getSimpleName}: ${writeException.getMessage}${ConsoleColors.RESET}"
+                        s"${ConsoleColors.RED}[exception] ${writeException.getClass.getSimpleName}: ${writeException.getMessage}${ConsoleColors.RESET}"
                     )
         case Failure(readException) =>
             println(
-                s"${ConsoleColors.RED}[error] ${readException.getClass.getSimpleName}: ${readException.getMessage}${ConsoleColors.RESET}"
+                s"${ConsoleColors.RED}[exception] ${readException.getClass.getSimpleName}: ${readException.getMessage}${ConsoleColors.RESET}"
             )
 
     Json.read(output)
