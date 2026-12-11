@@ -1,20 +1,49 @@
-#Metals / BSP / Bloop /VSCode
-
-.bsp/
-.bloop/
-.metals/
-.vscode/
-target/
-project/
-
-#Scala fmt
-.scalafmt.conf
-
-
+# Scala compiler output
 *.class
 *.tasty
-*.log
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# sbt and build tools
+target/
+project/target/
+project/project/target/
+.bloop/
+.bsp/
+**/.scala-build/
+
+# Metals and generated Metals sbt files
+.metals/
+project/metals.sbt
+project/project/metals.sbt
+
+# scalafmt.conf
+.scalafmt.conf
+
+# IDEs and editors
+.idea/
+.vscode/*
+!.vscode/tasks.json
+.vscode/settings.json
+!.vscode/extensions.json
+.settings/
+.project
+*.iml
+*.swp
+*.swo
+*~
+.ide-backup*
+
+# Logs and crash dumps
+*.log
 hs_err_pid*
-# test dev
+
+# Temporary files
+*.tmp
+*.temp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
