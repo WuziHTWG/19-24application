@@ -2,10 +2,12 @@ package main
 
 // import packages from src/main/scala/classes
 import classes.*
-import utility.*
+import utility.*, parsing.*
 
+// import library
 import upickle.default.*
 
+// import util
 import scala.util.{Failure, Success, Try}
 
 @main def main: Unit =

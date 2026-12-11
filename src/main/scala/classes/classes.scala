@@ -1,20 +1,26 @@
 package classes
 
+// import library
 import upickle.default.ReadWriter
 
 case class LegoPiece(
     partNumber: Int,
     price: Double,
     color: String
-)
+) derives ReadWriter
+
+case class LegoPieceCount(
+    piece: LegoPiece,
+    count: Int
+) derives ReadWriter
 
 case class LegoSet(
     number: Int,
-    category: String,
-    pieces: Map[LegoPiece, Int]
-)
+    name: String,
+    pieces: List[LegoPieceCount]
+) derives ReadWriter
 
 case class Category(
-    name: String,
+    category: String,
     sets: List[LegoSet]
 ) derives ReadWriter

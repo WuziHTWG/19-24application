@@ -1,13 +1,14 @@
-package utility
+package utility.parsing
 
+// import packages
 import classes.*
+import utility.*
 
-import upickle.default.*
-
+// import util
 import scala.util.{Failure, Success, Try}
 
 object Csv:
-    def read(file: os.Path): Try[List[LegoSet]] =
+    def read(file: os.Path): Try[List[Category]] =
         if !os.exists(file) then return Failure(new exception.InputFileNotFound(file))
 
         // Auslesen der CSV
@@ -19,6 +20,8 @@ object Csv:
         // Validierung und Umwandlung der gelesenen Zeilen
         lines.flatMap { csvLines =>
             Try {
+                throw new exception.EmptyCsvFile
+                /*
                 val expectedHeader = "number,category,pieces"
                 if csvLines.isEmpty then throw new exception.EmptyCsvFile()
                 if csvLines.head.trim != expectedHeader then
@@ -45,15 +48,6 @@ object Csv:
                                     s"expected 3 fields, recieved ${fields.length}"
                                 )
                     }
-                    .toList
+                 */
             }
         }
-
-object Json:
-    def write(sets: List[LegoSet], file: os.Path): Unit =
-        os.write.over(file, upickle.default.write(sets, indent = 2), createFolders = true)
-
-    def read(file: os.Path): Try[List[LegoSet]] =
-        Try(upickle.default.read[List[LegoSet]](os.read(file)))
-
-    def sort(): List[LegoSet] = ??? // sort Json-file for some reason
