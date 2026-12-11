@@ -12,20 +12,21 @@ case class LegoSet(
 
 object Csv:
     def read(file: os.Path): Try[List[LegoSet]] =
-        if !os.exists(file) then return Failure(new error.InputFileNotFound(file))
+        if !os.exists(file) then return Failure(new exception.InputFileNotFound(file))
 
         // Auslesen der CSV
         val lines = Try(os.read.lines(file))
             .recoverWith { case readError =>
-                Failure(new error.CsvReadFailed(file, readError.getMessage))
+                Failure(new exception.CsvReadFailed(file, readError.getMessage))
             }
 
         // Validierung und Umwandlung der gelesenen Zeilen
         lines.flatMap { csvLines =>
             Try {
                 val expectedHeader = "number,category,pieces"
-                if csvLines.isEmpty then throw new error.EmptyCsvFile()
-                if csvLines.head.trim != expectedHeader then throw new error.InvalidCsvHeader(expectedHeader)
+                if csvLines.isEmpty then throw new exception.EmptyCsvFile()
+                if csvLines.head.trim != expectedHeader then
+                    throw new exception.InvalidCsvHeader(csvLines.head.trim, expectedHeader)
 
                 csvLines
                     .drop(1)
@@ -36,16 +37,16 @@ object Csv:
                         line.split(",", -1) match
                             case Array(number, category, pieces) =>
                                 val parsedNumber = number.trim.toIntOption.getOrElse(
-                                    throw new error.InvalidNumber(lineNumber, "number", number.trim)
+                                    throw new exception.InvalidNumber(lineNumber, "number", number.trim)
                                 )
                                 val parsedPieces = pieces.trim.toIntOption.getOrElse(
-                                    throw new error.InvalidNumber(lineNumber, "pieces", pieces.trim)
+                                    throw new exception.InvalidNumber(lineNumber, "pieces", pieces.trim)
                                 )
                                 LegoSet(parsedNumber, category.trim, parsedPieces)
                             case fields =>
-                                throw new error.InvalidCsvRow(
+                                throw new exception.InvalidCsvRow(
                                     lineNumber,
-                                    s"Erwartet 3 Felder, erhalten ${fields.length}"
+                                    s"expected 3 fields, recieved ${fields.length}"
                                 )
                     }
                     .toList
@@ -59,6 +60,8 @@ object Json:
     def read(file: os.Path): Try[List[LegoSet]] =
         Try(upickle.default.read[List[LegoSet]](os.read(file)))
 
+    def sort(): List[LegoSet] = ??? // sort Json-file for some reason
+
 @main def main: Unit =
     val input = os.pwd / "data" / "lego-sets.csv"
     val output = os.pwd / "data" / "lego-sets.json"
@@ -66,7 +69,7 @@ object Json:
     Csv.read(input) match
         case Success(sets) =>
             Try(Json.write(sets, output)).recoverWith { case writeError =>
-                Failure(new error.JsonWriteFailed(output, writeError.getMessage))
+                Failure(new exception.JsonWriteFailed(output, writeError.getMessage))
             } match
                 case Success(_) =>
                     println(
@@ -80,3 +83,6 @@ object Json:
             println(
                 s"${ConsoleColors.RED}[error] ${readError.getClass.getSimpleName}: ${readError.getMessage}${ConsoleColors.RESET}"
             )
+
+    Json.read(output)
+    println(output)

@@ -12,17 +12,18 @@ object ConsoleColors:
     // reset
     val RESET = "\u001B[0m"
 
-object error:
+object exception:
     class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
 
-    class EmptyCsvFile extends IllegalArgumentException("no content")
+    class EmptyCsvFile extends IllegalArgumentException("No content was found in file")
 
-    class InvalidCsvHeader(expected: String) extends IllegalArgumentException(s"expected: '$expected'")
+    class InvalidCsvHeader(fetched: String, expected: String)
+        extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
 
-    class InvalidCsvRow(line: Int, reason: String) extends IllegalArgumentException(s"$line: $reason")
+    class InvalidCsvRow(line: Int, reason: String) extends IllegalArgumentException(s"$line -> $reason")
 
     class InvalidNumber(line: Int, field: String, value: String)
-        extends IllegalArgumentException(s"row $line, field '$field', value: '$value'")
+        extends IllegalArgumentException(s"[row]: $line, [field]: '$field', [value]: '$value'")
 
     class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
