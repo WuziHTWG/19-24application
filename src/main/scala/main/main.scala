@@ -11,17 +11,17 @@ import upickle.default.*
 import scala.util.{Failure, Success, Try}
 
 @main def main: Unit =
-    val input = os.pwd / "data" / "lego-sets.csv"
+    val setsInput = os.pwd / "data" / "lego-sets.csv"
     val output = os.pwd / "data" / "lego-sets.json"
 
-    Csv.read(input) match
-        case Success(sets) =>
-            Try(Json.write(sets, output)).recoverWith { case writeException =>
+    Csv.read(setsInput) match
+        case Success(categories) =>
+            Try(Json.write(categories, output)).recoverWith { case writeException =>
                 Failure(new exception.JsonWriteFailed(output, writeException.getMessage))
             } match
                 case Success(_) =>
                     println(
-                        s"${ConsoleColors.GREEN}[success] ${sets.length} Sets nach ${output.last} geschrieben${ConsoleColors.RESET}"
+                        s"${ConsoleColors.GREEN}[success] ${categories.map(_.sets.size).sum} Sets nach ${output.last} geschrieben${ConsoleColors.RESET}"
                     )
                 case Failure(writeException) =>
                     println(
