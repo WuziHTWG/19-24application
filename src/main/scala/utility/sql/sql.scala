@@ -5,8 +5,10 @@ import SqliteDialect.*
 import utility.dataRepository
 import classes.{Category, LegoPiece, LegoPieceCount, LegoSet}
 import scala.util.{Failure, Success, Try}
+import legoSetConverter.toLegoSets
 
 class SqlRepository(url: String) extends dataRepository:
+
     private val ds = org.sqlite.SQLiteDataSource()
     ds.setUrl(url)
     private val client = DbClient.DataSource(ds, config = new Config {})
@@ -46,42 +48,27 @@ class SqlRepository(url: String) extends dataRepository:
     }
 
     def addPiece(piece: LegoPiece): Unit = client.transaction { db =>
-        db.run(
+        val alreadyExists = db.run(
+            LegoPieceRow.select
+            .filter(_.partNumber === piece.partNumber)
+            .map(_.partNumber)
+        ).headOption.nonEmpty
+
+        if !alreadyExists then
+            db.run(
             LegoPieceRow.insert.columns(
-                _.color := piece.color,
                 _.partNumber := piece.partNumber,
-                _.price := piece.price
+                _.price := piece.price,
+                _.color := piece.color
             )
-        )
-    }
+            )
+        }
 
-    def addSet(set: LegoSet, categoryId: Int): Unit = client.transaction { db =>
-        db.run(LegoSetRow.insert.columns(_.number := set.number, _.name := set.name, _.categoryId := categoryId))
-    }
+    def addSet(set: LegoSet, categoryId: Int): Unit =
+        client.transaction { db =>
+            db.run(LegoSetRow.insert.columns(_.number := set.number, _.name := set.name, _.categoryId := categoryId))
+        }
 
-    private def toLegoSets(
-        setRows: List[LegoSetRow[Sc]],
-        countRows: List[LegoPieceCountRow[Sc]],
-        pieceRows: List[LegoPieceRow[Sc]]
-    ): Map[Int, LegoSet] =
-        val piecesByPartNumber = pieceRows.map(row => row.partNumber -> row).toMap
-        setRows.map { setRow =>
-            val setPieces = countRows
-                .filter(_.setId == setRow.id)
-                .map { countRow =>
-                    val pieceRow = piecesByPartNumber.getOrElse(
-                        countRow.piecePartNumber,
-                        throw new IllegalStateException(
-                            s"No LEGO piece found for part number ${countRow.piecePartNumber}"
-                        )
-                    )
-                    LegoPieceCount(
-                        LegoPiece(pieceRow.partNumber, pieceRow.price, pieceRow.color),
-                        countRow.count
-                    )
-                }
-            setRow.id -> LegoSet(setRow.number, setRow.name, setPieces)
-        }.toMap
     override def piecesPerSet: Map[String, Int] = client.transaction { db =>
         db.run(
             LegoSetRow.select
@@ -91,9 +78,58 @@ class SqlRepository(url: String) extends dataRepository:
                 }
         ).toMap
     }
-    // experimental Funktion
+    def getCategoryNames: List[String] = 
+        client.transaction {db => 
+            db.run(CategoryRow.select).map(c => c.category).toList
+            }
+
+    def categoryId(categoryName: String): Option[Int] =
+        client.transaction { db =>
+            db.run(
+            CategoryRow.select
+                .filter(_.category === categoryName)
+                .map(_.id)
+            ).headOption
+        }
+
+    def getSetsOfCategory(categoryName: String): List[LegoSet] =
+        val catId = categoryId(categoryName)
+        client.transaction { db =>
+            val set = db.run(LegoSetRow.select.filter(_.categoryId === catId)).toList
+            val count = db.run(LegoPieceCountRow.select).toList
+            val pieces = db.run(LegoPieceRow.select).toList
+            val setPieceMap = toLegoSets(set, count, pieces)
+            set.map(rows => setPieceMap(rows.id))
+            }
+    
+    // experimental Funktionen
+
+
     def expCatInput(in: Try[List[Category]]): Unit =
         in match
             case    Failure(ex) => throw ex
             case    Success(categories) => categories.foreach(addCategory)
-        
+            
+    def categoriesImp(categories: List[Category]): Unit =
+        categories.foreach { category =>
+            if categoryId(category.category).isEmpty then
+            addCategory(category)
+
+            val id = categoryId(category.category).getOrElse(
+            throw new IllegalStateException(
+                s"Kategorie '${category.category}' wurde nach dem Anlegen nicht gefunden"
+            )
+            )
+
+            category.sets.foreach { set =>
+            set.pieces.foreach { pieceCount =>
+                val partNumber = pieceCount.piece.partNumber
+
+                if !pieces.exists(_.partNumber == partNumber) then
+                addPiece(pieceCount.piece)
+            }
+
+            if !sets.exists(_.number == set.number) then
+                addSet(set, id)
+            }
+        }

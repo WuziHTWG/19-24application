@@ -19,7 +19,7 @@ object LegoSetRow extends Table[LegoSetRow]
 
 case class LegoPieceRow[T[_]](
   partNumber: T[Int],
-  price: T[Double],
+  price: T[Option[Double]],
   color: T[String]
 )
 object LegoPieceRow extends Table[LegoPieceRow]

@@ -9,11 +9,13 @@ import upickle.default.*
 
 // import util
 import scala.util.{Failure, Success, Try}
+import utility.sql.SqlRepository
 
 @main def main: Unit =
+
+    val db = new SqlRepository("jdbc:sqlite:data/lego.db") //!!DO NOT TOUCH!! 
     val setsInput = os.pwd / "data" / "lego-sets.csv"
     val output = os.pwd / "data" / "lego-sets.json"
-
     Csv.read(setsInput) match
         case Success(categories) =>
             Try(Json.write(categories, output)).recoverWith { case writeException =>
@@ -31,6 +33,17 @@ import scala.util.{Failure, Success, Try}
             println(
                 s"${ConsoleColors.RED}[exception] ${readException.getClass.getSimpleName}: ${readException.getMessage}${ConsoleColors.RESET}"
             )
+    /*Csv.read(setsInput).fold(
+        readException => new exception.CsvReadFailed(setsInput, s"First Step failed: ${readException.getMessage}"),
+        list => list.map(category => db.addCategory(category))
+    )*/
+    /*Csv.read(setsInput).get.map(c => c.sets.map(s => s.pieces.map(p => db.addPiece(p.piece))))
+    Csv.read(setsInput).get*/
+    //db.categoriesImp(Csv.read(setsInput).get)
+
+    //println(db.categories)
+    println(db.getSetsOfCategory("Technic"))
+    
 
     Json.read(output)
     println(output)
