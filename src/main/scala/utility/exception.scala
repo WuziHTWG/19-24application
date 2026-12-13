@@ -12,13 +12,19 @@ object ConsoleColors:
     val YELLOW = "\u001B[33m"
     // debug
     val BLUE = "\u001B[34m"
-    // reset
+    // reset => white
     val RESET = "\u001B[0m"
 
 object exception:
     // Formatierung für Exception Terminal Ausgabe
-    private def formatForTerminal(exception: Throwable): String =
+    private def formatExceptionForTerminal(exception: Throwable): String =
         s"${exception.getClass.getSimpleName}: ${exception.getMessage}"
+
+    private def returnFailureToTerminal(exception: Throwable): Unit =
+        println(s"${ConsoleColors.RED}[exception] ${formatExceptionForTerminal(exception)}${ConsoleColors.RESET}")
+
+    private def returnSuccessToTerminal(message: String): Unit =
+        println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
 
     // set (_ => ()) as default
     def handle[A](result: => Try[A]): Unit = handle(result)(_ => ())
@@ -30,12 +36,6 @@ object exception:
     def finalHandle[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
         case Success(value) => returnSuccessToTerminal(msg(value))
         case Failure(exception) => returnFailureToTerminal(exception)
-
-    def returnFailureToTerminal(exception: Throwable): Unit =
-        println(s"${ConsoleColors.RED}[exception] ${formatForTerminal(exception)}${ConsoleColors.RESET}")
-
-    def returnSuccessToTerminal(message: String): Unit =
-        println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
 
     // CSV input and files
     class InputFileNotFound(path: os.Path)
