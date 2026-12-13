@@ -1,3 +1,6 @@
 setCategory,setNumber,setName,setPiecesFile
 Technic,42151,Bugatti Bolide,lego-sets-pieceList/42151.csv
 Technic,42154,2022 Ford GT,lego-sets-pieceList/42154.csv
+City,99001,City Sample Car,lego-sets-pieceList/99001.csv
+Star Wars,99002,Star Wars Sample Speeder,lego-sets-pieceList/99002.csv
+Creator 3-in-1,99003,Creator Sample Dragon,lego-sets-pieceList/99003.csv

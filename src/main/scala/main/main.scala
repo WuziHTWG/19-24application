@@ -10,6 +10,7 @@ import upickle.default.*
 // import util
 import scala.util.{Failure, Success, Try}
 import utility.sql.SqlRepository
+import utility.Utility.round
 
 @main def main: Unit =
 
@@ -40,10 +41,7 @@ import utility.sql.SqlRepository
     /*Csv.read(setsInput).get.map(c => c.sets.map(s => s.pieces.map(p => db.addPiece(p.piece))))
     Csv.read(setsInput).get*/
     //db.categoriesImp(Csv.read(setsInput).get)
-
-    //println(db.categories)
-    println(db.getSetsOfCategory("Technic"))
-    
+    println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
 
     Json.read(output)
     println(output)
