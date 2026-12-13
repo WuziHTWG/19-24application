@@ -87,8 +87,7 @@ class SqlRepository(url: String) extends dataRepository:
         ).toMap
     }
 
-
-    //Util Funktionen ausgelagert nach sqlUtils
+    // Util Funktionen ausgelagert nach sqlUtils
 
     def getCategoryNames: List[String] =
         sqlUtils.getCategoryNames
@@ -99,7 +98,7 @@ class SqlRepository(url: String) extends dataRepository:
     def getSetsOfCategory(categoryName: String): List[LegoSet] =
         sqlUtils.getSetsOfCategory(categoryName)
 
-    def getPieceOfSet(setNumber: Int): List[LegoPieceCount]=
+    def getPieceOfSet(setNumber: Int): List[LegoPieceCount] =
         sqlUtils.getPiecesOfSet(setNumber)
 
     // Importer Funktion
@@ -117,8 +116,7 @@ class SqlRepository(url: String) extends dataRepository:
                     set.pieces.foreach { pieceCount =>
                         val partNumber = pieceCount.piece.partNumber
 
-                        if !pieces.exists(_.partNumber == partNumber) then
-                            addPiece(pieceCount.piece)
+                        if !pieces.exists(_.partNumber == partNumber) then addPiece(pieceCount.piece)
                     }
 
                     if !sets.exists(_.number == set.number) then addSet(set, id)

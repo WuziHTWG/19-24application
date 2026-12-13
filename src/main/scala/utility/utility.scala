@@ -9,5 +9,5 @@ object Utility:
     def amountOfSets(c: Category): Int =
         return c.sets.length
 
-    def round(num: Double): Double=
+    def round(num: Double): Double =
         BigDecimal(num).setScale(3, BigDecimal.RoundingMode.HALF_UP).toDouble

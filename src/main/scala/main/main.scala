@@ -22,7 +22,9 @@ import utility.Utility.round
     )*/
     /*Csv.read(setsInput).get.map(c => c.sets.map(s => s.pieces.map(p => db.addPiece(p.piece))))
     Csv.read(setsInput).get*/
-    //db.categoriesImp(Csv.read(setsInput).get)
-    println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
+    // db.categoriesImp(Csv.read(setsInput).get)
+    // println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
+    println(db.getCategoryNames)
+    println(db.getCategoryNames.map(f => db.getSetsOfCategory(f).map(f => f.number).map(f => db.getPieceOfSet(f))).flatten.flatten)
     Exception.handle(Json.read(output))
     println(output)

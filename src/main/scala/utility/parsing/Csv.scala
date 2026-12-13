@@ -34,8 +34,7 @@ object Csv:
                                 setLine,
                                 "setCategory, setName and setPiecesFile are required"
                             )
-                        if !setNumbers.add(number) then
-                            throw new Exception.InvalidCsvRow(setLine, s"duplicate set number $number")
+                        if !setNumbers.add(number) then throw new Exception.InvalidCsvRow(setLine, s"duplicate set number $number")
 
                         // try reading the pieces /data/lego-sets-pieceList/setNumber.csv
                         val pieceFile = setsFile / os.up / os.RelPath(setPiecesFile)
