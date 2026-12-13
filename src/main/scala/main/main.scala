@@ -11,7 +11,7 @@ import utility.Utility.round
     val setsInput = os.pwd / "data" / "lego-sets.csv"
     val output = os.pwd / "data" / "lego-sets.json"
 
-    Exception.tryTo(Csv.read(setsInput)) { categories =>
+    Exception.tryTo(Csv.read(setsInput).get) { categories =>
         Exception.finalTryTo(Json.write(categories, output)) { _ =>
             s"${categories.map(_.sets.size).sum} Sets nach ${output.last} geschrieben"
         }
@@ -25,7 +25,9 @@ import utility.Utility.round
     Csv.read(setsInput).get*/
     // db.categoriesImp(Csv.read(setsInput).get)
 
-    println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
+    Exception.tryTo(
+        db.sets.map(f => round(f.pieces.map(p => p.count * p.piece.price.get).sum))
+    ) { pricePerSet => println(pricePerSet) }
 
-    Exception.tryTo(Json.read(output))
+    Exception.tryTo(Json.read(output).get)
     println(output)
