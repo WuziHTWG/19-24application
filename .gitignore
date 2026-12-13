@@ -18,6 +18,9 @@ project/project/metals.sbt
 # scalafmt.conf
 .scalafmt.conf
 
+#Output Data
+data/lego-sets.json
+
 # IDEs and editors
 .idea/
 .vscode/*
