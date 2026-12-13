@@ -26,14 +26,18 @@ object Exception:
     private def returnSuccessToTerminal(message: String): Unit =
         println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
 
-    // Evaluate the expression safely and discard its value by default.
-    def tryTo[A](result: => A): Unit = tryTo(result)(_ => ())
+    // Evaluate the expression safely and return its value when successful.
+    def tryTo[A](result: => A): Option[A] = tryTo(result)(_ => ())
 
-    def tryTo[A](result: => A)(onSuccess: A => Unit): Unit = Try(result) match
-        case Success(value) => onSuccess(value)
-        case Failure(exception) => returnFailureToTerminal(exception)
+    def tryTo[A](result: => A)(onSuccess: A => Unit): Option[A] = Try(result) match
+        case Success(value) =>
+            onSuccess(value)
+            Some(value)
+        case Failure(exception) =>
+            returnFailureToTerminal(exception)
+            None
 
-    def finalTryTo[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
+    def finalTryTo[A](result: => A)(msg: A => String): Unit = Try(result) match
         case Success(value) => returnSuccessToTerminal(msg(value))
         case Failure(exception) => returnFailureToTerminal(exception)
 
