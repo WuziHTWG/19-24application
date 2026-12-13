@@ -1,7 +1,6 @@
 package utility
 
-import classes.{Category}
-import utility.sql.*
+import scala.util.{Failure, Success, Try}
 
 object ConsoleColors:
     // success
@@ -16,9 +15,32 @@ object ConsoleColors:
     val RESET = "\u001B[0m"
 
 object exception:
-    class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
+    // Formatierung für Exception Terminal Ausgabe
+    private def formatForTerminal(exception: Throwable): String =
+        s"${exception.getClass.getSimpleName}: ${exception.getMessage}"
+
+    // set (_ => ()) as default
+    def handle[A](result: => Try[A]): Unit = handle(result)(_ => ())
+
+    def handle[A](result: => Try[A])(onSuccess: A => Unit): Unit = Try(result).flatten match
+        case Success(value) => onSuccess(value)
+        case Failure(exception) => returnFailureToTerminal(exception)
+
+    def returnFailureToTerminal(exception: Throwable): Unit =
+        println(s"${ConsoleColors.RED}[exception] ${formatForTerminal(exception)}${ConsoleColors.RESET}")
+
+    def returnSuccessToTerminal(message: String): Unit =
+        println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
+
+    // Liste an Throwable Exceptions: A-Z
+    class CategoryNotFound(category: String)
+        extends IllegalStateException(s"'${category}' wurde nach dem Anlegen nicht gefunden")
+
+    class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
     class EmptyCsvFile extends IllegalArgumentException("No content was found in file")
+
+    class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
 
     class InvalidCsvHeader(fetched: String, expected: String)
         extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
@@ -27,10 +49,5 @@ object exception:
 
     class InvalidNumber(line: Int, field: String, value: String)
         extends IllegalArgumentException(s"[row]: $line, [field]: '$field', [value]: '$value'")
-
-    class CategoryNotFound(category: String)
-        extends IllegalStateException(s"'${category}' wurde nach dem Anlegen nicht gefunden")
-
-    class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
     class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")

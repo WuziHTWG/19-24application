@@ -115,7 +115,7 @@ class SqlRepository(url: String) extends dataRepository:
             case Success(categories) => categories.foreach(addCategory)
 
     def categoriesImp(categories: List[Category]): Unit =
-        Try {
+        exception.handle(Try {
             categories.foreach { category =>
                 if categoryId(category.category).isEmpty then addCategory(category)
 
@@ -133,4 +133,17 @@ class SqlRepository(url: String) extends dataRepository:
                     if !sets.exists(_.number == set.number) then addSet(set, id)
                 }
             }
-        }
+        }) { _ => () }
+/*
+object SqlRepository:
+    def example(output: os.Path): Try[Unit] = Try {
+        val db = new SqlRepository("jdbc:sqlite::memory:"):
+            override def categoryId(categoryName: String): Option[Int] = None
+
+        db.categoriesImp(List(Category("Testkategorie", Nil)))
+        println(db.getSetsOfCategory("Technic").map(_.name))
+
+        utility.parsing.Json.read(output).get
+        println(output)
+    }
+ */
