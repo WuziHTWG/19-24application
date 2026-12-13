@@ -8,7 +8,7 @@ import utility.Utility.*
 import scala.util.{Failure, Success, Try}
 import utility.Exception
 
-private [sql] final class SqlUtils(client: DbClient):
+private[sql] final class SqlUtils(client: DbClient):
     def getCategoryNames: List[String] =
         client.transaction { db =>
             db.run(CategoryRow.select).map(c => c.category).toList
@@ -33,13 +33,20 @@ private [sql] final class SqlUtils(client: DbClient):
             set.map(rows => setPieceMap(rows.id))
         }
     def getPiecesOfSet(setNumber: Int): List[LegoPieceCount] =
-        client.transaction{db =>
-            val setID = db.run(LegoSetRow.select.filter(f => f.number === setNumber)).headOption.getOrElse(throw new NoSuchElementException(s"Set $setNumber wurde nicht gefunden"))
+        client.transaction { db =>
+            val setID = db
+                .run(LegoSetRow.select.filter(f => f.number === setNumber))
+                .headOption
+                .getOrElse(throw new Exception.SetNotFound(setNumber))
             val pieces = db.run(LegoPieceRow.select).toList.map(pieces => pieces.partNumber -> pieces).toMap
             val pieceCount = db.run(LegoPieceCountRow.select.filter(f => f.setId === setID.id)).toList
 
-            val setPieces: List[LegoPieceCount] = pieceCount.map{countRow => 
-                val pieceRow = pieces.getOrElse(countRow.piecePartNumber, throw new IllegalStateException(s"Teil ${countRow.piecePartNumber} wurde nicht gefunden"))
+            val setPieces: List[LegoPieceCount] = pieceCount.map { countRow =>
+                val pieceRow =
+                    pieces.getOrElse(
+                        countRow.piecePartNumber,
+                        throw new Exception.PieceNotFound(countRow.piecePartNumber)
+                    )
                 LegoPieceCount(LegoPiece(pieceRow.partNumber, pieceRow.price, pieceRow.color), countRow.count)
             }
             setPieces

@@ -65,4 +65,9 @@ object Exception:
     class JsonWriteFailed(path: os.Path, reason: String)
         extends RuntimeException(s"($path): $reason")
 
-    // SQL
+    // SQL exceptions
+    class SetNotFound(setNumber: Int)
+        extends NoSuchElementException(s"Set $setNumber wurde nicht gefunden")
+
+    class PieceNotFound(partNumber: Int)
+        extends IllegalStateException(s"Teil $partNumber wurde nicht gefunden")
