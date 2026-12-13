@@ -3,6 +3,7 @@ package main
 // import packages from src/main/scala/classes
 import classes.*
 import utility.*, parsing.*, sql.SqlRepository
+import utility.Utility.round
 
 @main def main: Unit =
 
@@ -15,6 +16,13 @@ import utility.*, parsing.*, sql.SqlRepository
             s"${categories.map(_.sets.size).sum} Sets nach ${output.last} geschrieben"
         }
     }
-
+    /*Csv.read(setsInput).fold(
+        readException => new exception.CsvReadFailed(setsInput, s"First Step failed: ${readException.getMessage}"),
+        list => list.map(category => db.addCategory(category))
+    )*/
+    /*Csv.read(setsInput).get.map(c => c.sets.map(s => s.pieces.map(p => db.addPiece(p.piece))))
+    Csv.read(setsInput).get*/
+    //db.categoriesImp(Csv.read(setsInput).get)
+    println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
     Exception.handle(Json.read(output))
     println(output)

@@ -14,6 +14,9 @@ class SqlRepository(url: String) extends dataRepository:
     private val ds = org.sqlite.SQLiteDataSource()
     ds.setUrl(url)
     private val client = DbClient.DataSource(ds, config = new Config {})
+    private val setPieceRepository = new SetPieceRepository(client)
+    private val sqlUtils = new SqlUtils(client)
+
     client.transaction(db => Schema.ddl.foreach(db.updateRaw(_)))
 
     def categories: List[Category] = client.transaction { db =>
@@ -83,36 +86,23 @@ class SqlRepository(url: String) extends dataRepository:
                 }
         ).toMap
     }
+
+
+    //Util Funktionen ausgelagert nach sqlUtils
+
     def getCategoryNames: List[String] =
-        client.transaction { db =>
-            db.run(CategoryRow.select).map(c => c.category).toList
-        }
+        sqlUtils.getCategoryNames
 
     def categoryId(categoryName: String): Option[Int] =
-        client.transaction { db =>
-            db.run(
-                CategoryRow.select
-                    .filter(_.category === categoryName)
-                    .map(_.id)
-            ).headOption
-        }
+        sqlUtils.categoryId(categoryName)
 
     def getSetsOfCategory(categoryName: String): List[LegoSet] =
-        val catId = categoryId(categoryName)
-        client.transaction { db =>
-            val set = db.run(LegoSetRow.select.filter(_.categoryId === catId)).toList
-            val count = db.run(LegoPieceCountRow.select).toList
-            val pieces = db.run(LegoPieceRow.select).toList
-            val setPieceMap = toLegoSets(set, count, pieces)
-            set.map(rows => setPieceMap(rows.id))
-        }
+        sqlUtils.getSetsOfCategory(categoryName)
 
-    // experimental Funktionen
+    def getPieceOfSet(setNumber: Int): List[LegoPieceCount]=
+        sqlUtils.getPiecesOfSet(setNumber)
 
-    def expCatInput(in: Try[List[Category]]): Unit =
-        in match
-            case Failure(ex)         => throw ex
-            case Success(categories) => categories.foreach(addCategory)
+    // Importer Funktion
 
     def categoriesImp(categories: List[Category]): Unit =
         Exception.handle(Try {
@@ -127,23 +117,14 @@ class SqlRepository(url: String) extends dataRepository:
                     set.pieces.foreach { pieceCount =>
                         val partNumber = pieceCount.piece.partNumber
 
-                        if !pieces.exists(_.partNumber == partNumber) then addPiece(pieceCount.piece)
-                    }
+            category.sets.foreach { set =>
+                set.pieces.foreach { pieceCount =>
+                    val partNumber = pieceCount.piece.partNumber
 
-                    if !sets.exists(_.number == set.number) then addSet(set, id)
+                    if !pieces.exists(_.partNumber == partNumber) then addPiece(pieceCount.piece)
                 }
+
+                if !sets.exists(_.number == set.number) then addSet(set, id)
+                setPieceRepository.addSetPieces(set)
             }
         }) { _ => () }
-/*
-object SqlRepository:
-    def example(output: os.Path): Try[Unit] = Try {
-        val db = new SqlRepository("jdbc:sqlite::memory:"):
-            override def categoryId(categoryName: String): Option[Int] = None
-
-        db.categoriesImp(List(Category("Testkategorie", Nil)))
-        println(db.getSetsOfCategory("Technic").map(_.name))
-
-        utility.parsing.Json.read(output).get
-        println(output)
-    }
- */
