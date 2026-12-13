@@ -2,7 +2,7 @@ package utility.parsing
 
 // import packages
 import classes.*
-import utility.*
+import utility.exception
 
 // import library
 import upickle.default.*

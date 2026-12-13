@@ -14,22 +14,10 @@ import upickle.default.*
     val output = os.pwd / "data" / "lego-sets.json"
 
     exception.handle(Csv.read(setsInput)) { categories =>
-        exception.handle(Json.write(categories, output)) { _ =>
-            println(
-                s"${ConsoleColors.GREEN}[success] ${categories.map(_.sets.size).sum} Sets nach ${output.last} geschrieben${ConsoleColors.RESET}"
-            )
+        exception.finalHandle(Json.write(categories, output)) { _ =>
+            s"${categories.map(_.sets.size).sum} Sets nach ${output.last} geschrieben"
         }
     }
-
-    /*Csv.read(setsInput).fold(
-        readException => new exception.CsvReadFailed(setsInput, s"First Step failed: ${readException.getMessage}"),
-        list => list.map(category => db.addCategory(category))
-    )*/
-    /*Csv.read(setsInput).get.map(c => c.sets.map(s => s.pieces.map(p => db.addPiece(p.piece))))
-    Csv.read(setsInput).get*/
-    // db.categoriesImp(Csv.read(setsInput).get)
-
-    // println(db.categories)
 
     Json.read(output)
     println(output)
