@@ -15,7 +15,7 @@ object ConsoleColors:
     // reset => white
     val RESET = "\u001B[0m"
 
-object exception:
+object Exception:
     // Formatierung für Exception Terminal Ausgabe
     private def formatExceptionForTerminal(exception: Throwable): String =
         s"${exception.getClass.getSimpleName}: ${exception.getMessage}"

@@ -2,7 +2,7 @@ package utility.sql
 
 import scalasql.*
 import SqliteDialect.*
-import utility.exception
+import utility.Exception
 import utility.dataRepository
 
 import classes.{Category, LegoPiece, LegoPieceCount, LegoSet}
@@ -115,12 +115,12 @@ class SqlRepository(url: String) extends dataRepository:
             case Success(categories) => categories.foreach(addCategory)
 
     def categoriesImp(categories: List[Category]): Unit =
-        exception.handle(Try {
+        Exception.handle(Try {
             categories.foreach { category =>
                 if categoryId(category.category).isEmpty then addCategory(category)
 
                 val id = categoryId(category.category).getOrElse(
-                    throw new exception.CategoryNotFound(category.category)
+                    throw new Exception.CategoryNotFound(category.category)
                 )
 
                 category.sets.foreach { set =>
