@@ -27,13 +27,13 @@ object Exception:
         println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
 
     // set (_ => ()) as default
-    def handle[A](result: => Try[A]): Unit = handle(result)(_ => ())
+    def tryTo[A](result: => Try[A]): Unit = tryTo(result)(_ => ())
 
-    def handle[A](result: => Try[A])(onSuccess: A => Unit): Unit = Try(result).flatten match
+    def tryTo[A](result: => Try[A])(onSuccess: A => Unit): Unit = Try(result).flatten match
         case Success(value) => onSuccess(value)
         case Failure(exception) => returnFailureToTerminal(exception)
 
-    def finalHandle[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
+    def finalTryTo[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
         case Success(value) => returnSuccessToTerminal(msg(value))
         case Failure(exception) => returnFailureToTerminal(exception)
 
