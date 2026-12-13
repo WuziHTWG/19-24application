@@ -1,5 +1,8 @@
 package utility
 
+import classes.{Category}
+import utility.sql.*
+
 object ConsoleColors:
     // success
     val GREEN = "\u001B[32m"
@@ -24,6 +27,9 @@ object exception:
 
     class InvalidNumber(line: Int, field: String, value: String)
         extends IllegalArgumentException(s"[row]: $line, [field]: '$field', [value]: '$value'")
+
+    class CategoryNotFound(category: String)
+        extends IllegalStateException(s"'${category}' wurde nach dem Anlegen nicht gefunden")
 
     class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 

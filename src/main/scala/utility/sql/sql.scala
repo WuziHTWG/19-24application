@@ -2,7 +2,9 @@ package utility.sql
 
 import scalasql.*
 import SqliteDialect.*
+import utility.exception
 import utility.dataRepository
+
 import classes.{Category, LegoPiece, LegoPieceCount, LegoSet}
 import scala.util.{Failure, Success, Try}
 import legoSetConverter.toLegoSets
@@ -48,21 +50,24 @@ class SqlRepository(url: String) extends dataRepository:
     }
 
     def addPiece(piece: LegoPiece): Unit = client.transaction { db =>
-        val alreadyExists = db.run(
-            LegoPieceRow.select
-            .filter(_.partNumber === piece.partNumber)
-            .map(_.partNumber)
-        ).headOption.nonEmpty
+        val alreadyExists = db
+            .run(
+                LegoPieceRow.select
+                    .filter(_.partNumber === piece.partNumber)
+                    .map(_.partNumber)
+            )
+            .headOption
+            .nonEmpty
 
         if !alreadyExists then
             db.run(
-            LegoPieceRow.insert.columns(
-                _.partNumber := piece.partNumber,
-                _.price := piece.price,
-                _.color := piece.color
+                LegoPieceRow.insert.columns(
+                    _.partNumber := piece.partNumber,
+                    _.price := piece.price,
+                    _.color := piece.color
+                )
             )
-            )
-        }
+    }
 
     def addSet(set: LegoSet, categoryId: Int): Unit =
         client.transaction { db =>
@@ -78,17 +83,17 @@ class SqlRepository(url: String) extends dataRepository:
                 }
         ).toMap
     }
-    def getCategoryNames: List[String] = 
-        client.transaction {db => 
+    def getCategoryNames: List[String] =
+        client.transaction { db =>
             db.run(CategoryRow.select).map(c => c.category).toList
-            }
+        }
 
     def categoryId(categoryName: String): Option[Int] =
         client.transaction { db =>
             db.run(
-            CategoryRow.select
-                .filter(_.category === categoryName)
-                .map(_.id)
+                CategoryRow.select
+                    .filter(_.category === categoryName)
+                    .map(_.id)
             ).headOption
         }
 
@@ -100,36 +105,32 @@ class SqlRepository(url: String) extends dataRepository:
             val pieces = db.run(LegoPieceRow.select).toList
             val setPieceMap = toLegoSets(set, count, pieces)
             set.map(rows => setPieceMap(rows.id))
-            }
-    
-    // experimental Funktionen
+        }
 
+    // experimental Funktionen
 
     def expCatInput(in: Try[List[Category]]): Unit =
         in match
-            case    Failure(ex) => throw ex
-            case    Success(categories) => categories.foreach(addCategory)
-            
+            case Failure(ex)         => throw ex
+            case Success(categories) => categories.foreach(addCategory)
+
     def categoriesImp(categories: List[Category]): Unit =
-        categories.foreach { category =>
-            if categoryId(category.category).isEmpty then
-            addCategory(category)
+        Try {
+            categories.foreach { category =>
+                if categoryId(category.category).isEmpty then addCategory(category)
 
-            val id = categoryId(category.category).getOrElse(
-            throw new IllegalStateException(
-                s"Kategorie '${category.category}' wurde nach dem Anlegen nicht gefunden"
-            )
-            )
+                val id = categoryId(category.category).getOrElse(
+                    throw new exception.CategoryNotFound(category.category)
+                )
 
-            category.sets.foreach { set =>
-            set.pieces.foreach { pieceCount =>
-                val partNumber = pieceCount.piece.partNumber
+                category.sets.foreach { set =>
+                    set.pieces.foreach { pieceCount =>
+                        val partNumber = pieceCount.piece.partNumber
 
-                if !pieces.exists(_.partNumber == partNumber) then
-                addPiece(pieceCount.piece)
-            }
+                        if !pieces.exists(_.partNumber == partNumber) then addPiece(pieceCount.piece)
+                    }
 
-            if !sets.exists(_.number == set.number) then
-                addSet(set, id)
+                    if !sets.exists(_.number == set.number) then addSet(set, id)
+                }
             }
         }
