@@ -1,10 +1,12 @@
 package utility.sql
 
-import scalasql.*
-import SqliteDialect.*
-
+// import packages
 import classes.LegoSet
 import utility.Exception
+
+// import library
+import scalasql.*
+import SqliteDialect.*
 
 private[sql] final class SetPieceRepository(client: DbClient):
     def addSetPieces(set: LegoSet): Unit = client.transaction { db =>

@@ -1,12 +1,15 @@
 package utility.sql
 
+// import packages
+import classes.*
+import utility.Utility.*
+import utility.Exception
+
+import legoSetConverter.toLegoSets
+
+// import library
 import scalasql.*
 import SqliteDialect.*
-import classes.*
-import legoSetConverter.toLegoSets
-import utility.Utility.*
-import scala.util.{Failure, Success, Try}
-import utility.Exception
 
 private[sql] final class SqlUtils(client: DbClient):
     def getCategoryNames: List[String] =
