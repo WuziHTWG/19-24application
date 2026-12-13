@@ -98,7 +98,7 @@ class SqlRepository(url: String) extends dataRepository:
 
     def getSetsOfCategory(categoryName: String): List[LegoSet] =
         sqlUtils.getSetsOfCategory(categoryName)
-    def pieceOfSet(setNumber: Int): List[LegoPieceCount]=
+    def getPieceOfSet(setNumber: Int): List[LegoPieceCount]=
         sqlUtils.getPiecesOfSet(setNumber)
 
     // Importer Funktion
