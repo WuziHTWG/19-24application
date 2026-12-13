@@ -104,6 +104,30 @@ object Csv:
             .zipWithIndex
             .collect {
                 case (line, index) if line.trim.nonEmpty =>
-                    (index + 2, line.split(",", -1).map(_.trim))
+                    (index + 2, parseRow(line))
             }
             .toList
+
+    private def parseRow(line: String): Array[String] =
+        val fields = mutable.ListBuffer.empty[String]
+        val field = new StringBuilder
+        var inQuotes = false
+        var index = 0
+
+        while index < line.length do
+            val char = line.charAt(index)
+            if char == '"' then
+                if inQuotes && index + 1 < line.length && line.charAt(index + 1) == '"' then
+                    field.append('"')
+                    index += 1
+                else
+                    inQuotes = !inQuotes
+            else if char == ',' && !inQuotes then
+                fields += field.toString.trim
+                field.clear()
+            else
+                field.append(char)
+            index += 1
+
+        fields += field.toString.trim
+        fields.toArray

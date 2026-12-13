@@ -45,6 +45,7 @@ hs_err_pid*
 
 # Operating system files
 .DS_Store
+work/
 Thumbs.db
 .fuse_hidden*
 .directory
