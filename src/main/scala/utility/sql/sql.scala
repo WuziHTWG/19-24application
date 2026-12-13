@@ -8,7 +8,6 @@ import utility.dataRepository
 
 import classes.{Category, LegoPiece, LegoPieceCount, LegoSet}
 
-import scala.util.{Failure, Success, Try}
 import legoSetConverter.toLegoSets
 
 class SqlRepository(url: String) extends dataRepository:
@@ -106,7 +105,7 @@ class SqlRepository(url: String) extends dataRepository:
     // Importer Funktion
 
     def categoriesImp(categories: List[Category]): Unit =
-        Exception.tryTo(Try {
+        Exception.tryTo {
             categories.foreach { category =>
                 if categoryId(category.category).isEmpty then addCategory(category)
 
@@ -125,4 +124,4 @@ class SqlRepository(url: String) extends dataRepository:
                     setPieceRepository.addSetPieces(set)
                 }
             }
-        }) { _ => () }
+        }
