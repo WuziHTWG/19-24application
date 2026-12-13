@@ -6,7 +6,7 @@ import utility.exception
 
 // import util
 import scala.collection.mutable
-import scala.util.{Failure, Try}
+import scala.util.{Failure, Success, Try}
 
 object Csv:
     def read(setsFile: os.Path): Try[List[Category]] =
