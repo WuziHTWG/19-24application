@@ -32,7 +32,7 @@ private [sql] final class SqlUtils(client: DbClient):
             val setPieceMap = toLegoSets(set, count, pieces)
             set.map(rows => setPieceMap(rows.id))
         }
-    def piecesOfSet(setNumber: Int): List[LegoPieceCount] =
+    def getPiecesOfSet(setNumber: Int): List[LegoPieceCount] =
         client.transaction{db =>
             val setID = db.run(LegoSetRow.select.filter(f => f.number === setNumber)).headOption.getOrElse(throw new NoSuchElementException(s"Set $setNumber wurde nicht gefunden"))
             val pieces = db.run(LegoPieceRow.select).toList.map(pieces => pieces.partNumber -> pieces).toMap
