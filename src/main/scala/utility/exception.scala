@@ -1,7 +1,7 @@
 package utility
 
-import classes.{Category}
-import utility.sql.*
+// import scala.util
+import scala.util.{Failure, Success, Try}
 
 object ConsoleColors:
     // success
@@ -12,25 +12,57 @@ object ConsoleColors:
     val YELLOW = "\u001B[33m"
     // debug
     val BLUE = "\u001B[34m"
-    // reset
+    // reset => white
     val RESET = "\u001B[0m"
 
-object exception:
-    class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
+object Exception:
+    // Formatierung für Exception Terminal Ausgabe
+    private def formatExceptionForTerminal(exception: Throwable): String =
+        s"${exception.getClass.getSimpleName}: ${exception.getMessage}"
 
-    class EmptyCsvFile extends IllegalArgumentException("No content was found in file")
+    private def returnFailureToTerminal(exception: Throwable): Unit =
+        println(s"${ConsoleColors.RED}[exception] ${formatExceptionForTerminal(exception)}${ConsoleColors.RESET}")
 
+    private def returnSuccessToTerminal(message: String): Unit =
+        println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
+
+    // set (_ => ()) as default
+    def handle[A](result: => Try[A]): Unit = handle(result)(_ => ())
+
+    def handle[A](result: => Try[A])(onSuccess: A => Unit): Unit = Try(result).flatten match
+        case Success(value) => onSuccess(value)
+        case Failure(exception) => returnFailureToTerminal(exception)
+
+    def finalHandle[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
+        case Success(value) => returnSuccessToTerminal(msg(value))
+        case Failure(exception) => returnFailureToTerminal(exception)
+
+    // CSV input and files
+    class InputFileNotFound(path: os.Path)
+        extends IllegalArgumentException(s"$path")
+
+    class CsvReadFailed(path: os.Path, reason: String)
+        extends RuntimeException(s"($path): $reason")
+
+    class EmptyCsvFile
+        extends IllegalArgumentException("No content was found in file")
+
+    // CSV structure and data
     class InvalidCsvHeader(fetched: String, expected: String)
         extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
 
-    class InvalidCsvRow(line: Int, reason: String) extends IllegalArgumentException(s"$line -> $reason")
+    class InvalidCsvRow(line: Int, reason: String)
+        extends IllegalArgumentException(s"$line -> $reason")
 
     class InvalidNumber(line: Int, field: String, value: String)
         extends IllegalArgumentException(s"[row]: $line, [field]: '$field', [value]: '$value'")
 
+    // Categories
     class CategoryNotFound(category: String)
-        extends IllegalStateException(s"'${category}' wurde nach dem Anlegen nicht gefunden")
+        extends IllegalStateException(s"'$category' wurde nach dem Anlegen nicht gefunden")
 
-    class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
+    // JSON output and file
+    class JsonWriteFailed(path: os.Path, reason: String)
+        extends RuntimeException(s"($path): $reason")
 
-    class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
+    // SQL

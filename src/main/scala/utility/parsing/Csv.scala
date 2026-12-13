@@ -2,23 +2,23 @@ package utility.parsing
 
 // import packages
 import classes.*
-import utility.exception
+import utility.Exception
 
 // import util
 import scala.collection.mutable
-import scala.util.{Failure, Try}
+import scala.util.{Failure, Success, Try}
 
 object Csv:
     def read(setsFile: os.Path): Try[List[Category]] =
-        if !os.exists(setsFile) then return Failure(new exception.InputFileNotFound(setsFile))
+        if !os.exists(setsFile) then return Failure(new Exception.InputFileNotFound(setsFile))
 
         Try {
             // try reading the sets /data/lego-sets.csv
             val setLines = os.read.lines(setsFile)
 
-            if setLines.head.trim.isEmpty then throw new exception.EmptyCsvFile()
+            if setLines.head.trim.isEmpty then throw new Exception.EmptyCsvFile()
             if setLines.head.trim != "setCategory,setNumber,setName,setPiecesFile" then
-                throw new exception.InvalidCsvHeader(setLines.head.trim, "setCategory,setNumber,setName,setPiecesFile")
+                throw new Exception.InvalidCsvHeader(setLines.head.trim, "setCategory,setNumber,setName,setPiecesFile")
 
             val categories = mutable.LinkedHashMap.empty[String, mutable.ListBuffer[LegoSet]]
             val setNumbers = mutable.Set.empty[Int]
@@ -27,24 +27,24 @@ object Csv:
                 fields match
                     case Array(setCategory, numberText, setName, setPiecesFile) =>
                         val number = numberText.toIntOption.getOrElse(
-                            throw new exception.InvalidNumber(setLine, "number", numberText)
+                            throw new Exception.InvalidNumber(setLine, "number", numberText)
                         )
                         if setCategory.isEmpty || setName.isEmpty || setPiecesFile.isEmpty then
-                            throw new exception.InvalidCsvRow(
+                            throw new Exception.InvalidCsvRow(
                                 setLine,
                                 "setCategory, setName and setPiecesFile are required"
                             )
                         if !setNumbers.add(number) then
-                            throw new exception.InvalidCsvRow(setLine, s"duplicate set number $number")
+                            throw new Exception.InvalidCsvRow(setLine, s"duplicate set number $number")
 
                         // try reading the pieces /data/lego-sets-pieceList/setNumber.csv
                         val pieceFile = setsFile / os.up / os.RelPath(setPiecesFile)
-                        if !os.exists(pieceFile) then throw new exception.InputFileNotFound(pieceFile)
+                        if !os.exists(pieceFile) then throw new Exception.InputFileNotFound(pieceFile)
 
                         val pieceLines = os.read.lines(pieceFile)
-                        if pieceLines.isEmpty then throw new exception.EmptyCsvFile()
+                        if pieceLines.isEmpty then throw new Exception.EmptyCsvFile()
                         if pieceLines.head.trim != "partNumber,price,color,count" then
-                            throw new exception.InvalidCsvHeader(
+                            throw new Exception.InvalidCsvHeader(
                                 pieceLines.head.trim,
                                 "partNumber,price,color,count"
                             )
@@ -53,7 +53,7 @@ object Csv:
                             fields match
                                 case Array(partNumberText, priceText, color, countText) =>
                                     val partNumber = partNumberText.toIntOption.getOrElse(
-                                        throw new exception.InvalidNumber(
+                                        throw new Exception.InvalidNumber(
                                             lineNumber,
                                             "partNumber",
                                             partNumberText
@@ -64,7 +64,7 @@ object Csv:
                                         else
                                             Some(
                                                 priceText.toDoubleOption.getOrElse(
-                                                    throw new exception.InvalidNumber(
+                                                    throw new Exception.InvalidNumber(
                                                         lineNumber,
                                                         "price",
                                                         priceText
@@ -72,16 +72,16 @@ object Csv:
                                                 )
                                             )
                                     val count = countText.toIntOption.getOrElse(
-                                        throw new exception.InvalidNumber(lineNumber, "count", countText)
+                                        throw new Exception.InvalidNumber(lineNumber, "count", countText)
                                     )
                                     if color.isEmpty || count <= 0 then
-                                        throw new exception.InvalidCsvRow(
+                                        throw new Exception.InvalidCsvRow(
                                             lineNumber,
                                             "color is required and count must be greater than zero"
                                         )
                                     LegoPieceCount(LegoPiece(partNumber, price, color), count)
                                 case fields =>
-                                    throw new exception.InvalidCsvRow(
+                                    throw new Exception.InvalidCsvRow(
                                         lineNumber,
                                         s"expected 4 fields, received ${fields.length}"
                                     )
@@ -90,7 +90,7 @@ object Csv:
                         categories.getOrElseUpdate(setCategory, mutable.ListBuffer.empty) +=
                             LegoSet(number, setName, pieces)
                     case fields =>
-                        throw new exception.InvalidCsvRow(
+                        throw new Exception.InvalidCsvRow(
                             setLine,
                             s"expected 4 fields, received ${fields.length}"
                         )
