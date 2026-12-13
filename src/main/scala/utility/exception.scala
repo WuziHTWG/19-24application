@@ -38,32 +38,25 @@ object Exception:
         case Failure(exception) => returnFailureToTerminal(exception)
 
     // CSV input and files
-    class InputFileNotFound(path: os.Path)
-        extends IllegalArgumentException(s"$path")
+    class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
 
-    class CsvReadFailed(path: os.Path, reason: String)
-        extends RuntimeException(s"($path): $reason")
+    class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
-    class EmptyCsvFile
-        extends IllegalArgumentException("No content was found in file")
+    class EmptyCsvFile extends IllegalArgumentException("No content was found in file")
 
     // CSV structure and data
-    class InvalidCsvHeader(fetched: String, expected: String)
-        extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
+    class InvalidCsvHeader(fetched: String, expected: String) extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
 
-    class InvalidCsvRow(line: Int, reason: String)
-        extends IllegalArgumentException(s"$line -> $reason")
+    class InvalidCsvRow(line: Int, reason: String) extends IllegalArgumentException(s"$line -> $reason")
 
     class InvalidNumber(line: Int, field: String, value: String)
         extends IllegalArgumentException(s"[row]: $line, [field]: '$field', [value]: '$value'")
 
     // Categories
-    class CategoryNotFound(category: String)
-        extends IllegalStateException(s"'$category' wurde nach dem Anlegen nicht gefunden")
+    class CategoryNotFound(category: String) extends IllegalStateException(s"'$category' wurde nach dem Anlegen nicht gefunden")
 
     // JSON output and file
-    class JsonWriteFailed(path: os.Path, reason: String)
-        extends RuntimeException(s"($path): $reason")
+    class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
     // SQL exceptions
     class SetNotFound(setNumber: Int)

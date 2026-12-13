@@ -1,0 +1,320 @@
+partNumber,price,color,count
+9551,0.34,White,1
+73737,0.16,White,1
+235751,0.15,White,2
+243226,0.05,Black,23
+245026,0.05,Black,2
+245426,0.07,Black,2
+258426,0.13,Black,1
+300201,0.28,White,2
+300226,0.24,Black,2
+300526,0.27,Black,2
+300551,0.06,White,1
+300701,0.08,White,6
+302321,0.06,Red,2
+302326,0.27,Black,4
+306201,0.07,White,1
+366626,0.15,Black,1
+370026,0.52,Black,2
+370301,0.53,White,4
+379526,0.18,Black,3
+394124,0.56,Yellow,4
+403226,0.36,Black,3
+408326,0.09,Black,4
+416226,0.07,Black,2
+434921,1.13,Red,1
+611226,0.29,Black,1
+3005740,0.15,Trans-Clear,2
+3005741,0.13,Trans-Red,2
+3005748,0.11,Trans-Green,2
+3933106,0.06,Orange,1
+4103592,0.29,White,2
+4112982,0.14,Tan,4
+4114053,0.13,Tan,1
+4114423,0.51,Red,2
+4114689,0.46,Black,6
+4118782,0.10,Orange,2
+4118790,0.08,Tan,2
+4119227,0.14,White,1
+4121739,0.06,Orange,2
+4125268,0.14,Orange,8
+4141089,0.58,Orange,4
+4141533,0.12,Tan,2
+4142865,0.51,Red,2
+4158362,0.12,Orange,2
+4161673,0.35,Dark Bluish Gray,1
+4166619,0.14,Black,1
+4181142,0.15,White,3
+4183544,0.06,Trans-Light Blue,2
+4188771,0.15,Orange,6
+4203583,0.52,White,2
+4205380,0.49,White,2
+4206482,0.54,Blue,2
+4210631,0.08,Dark Bluish Gray,8
+4210633,0.13,Dark Bluish Gray,2
+4210720,0.19,Dark Bluish Gray,2
+4210763,0.48,Dark Bluish Gray,2
+4210801,0.18,Dark Bluish Gray,2
+4211002,0.25,Dark Bluish Gray,1
+4211052,0.17,Dark Bluish Gray,2
+4211053,0.11,Dark Bluish Gray,2
+4211055,0.16,Dark Bluish Gray,2
+4211085,0.05,Dark Bluish Gray,4
+4211090,0.10,Dark Bluish Gray,1
+4211103,0.05,Dark Bluish Gray,2
+4211150,0.07,Reddish Brown,1
+4211242,0.07,Reddish Brown,1
+4211370,0.20,Light Bluish Gray,1
+4211376,0.18,Light Bluish Gray,1
+4211389,0.08,Light Bluish Gray,2
+4211398,0.08,Light Bluish Gray,7
+4211425,0.13,Light Bluish Gray,2
+4211494,0.12,Light Bluish Gray,2
+4211580,0.12,Light Bluish Gray,1
+4211636,0.10,Light Bluish Gray,1
+4211758,0.47,Light Bluish Gray,1
+4211759,0.17,Light Bluish Gray,2
+4211770,0.56,Light Bluish Gray,1
+4212313,1.05,Light Bluish Gray,2
+4212453,0.08,Orange,4
+4215353,0.22,Light Bluish Gray,1
+4216695,0.06,Reddish Brown,1
+4217558,0.19,Dark Bluish Gray,2
+4218696,0.26,Dark Bluish Gray,2
+4224730,0.11,Dark Orange,1
+4225469,0.10,Reddish Brown,4
+4225532,0.14,Light Bluish Gray,2
+4226995,0.36,Light Bluish Gray,1
+4237084,0.16,Light Bluish Gray,1
+4244363,0.10,Trans-Red,2
+4244573,0.08,Trans-Green,2
+4253859,0.21,White,1
+4260486,0.08,Reddish Brown,2
+4261785,0.16,Dark Blue,1
+4264576,0.21,Dark Blue,2
+4265797,0.61,Red,1
+4274194,0.59,Light Bluish Gray,4
+4275673,0.08,Light Bluish Gray,1
+4286649,0.05,Sand Green,1
+4288159,0.12,Orange,2
+4288960,0.17,White,1
+4297083,1.01,White,2
+4497077,0.07,Dark Tan,1
+4501778,0.57,White,2
+4504187,0.19,Black,2
+4506667,0.56,White,2
+4515368,0.17,Black,4
+4517986,0.16,Black,1
+4521846,0.51,White,6
+4524966,0.20,Orange,4
+4525032,0.57,Trans-Light Blue,3
+4527063,0.68,Black,1
+4529234,0.19,Red,4
+4533763,0.16,White,4
+4535738,0.29,Light Bluish Gray,2
+4535739,0.23,Black,4
+4537945,0.44,Trans-Light Blue,12
+4541255,0.10,Reddish Brown,3
+4541978,0.14,Light Bluish Gray,2
+4545311,0.12,Orange,4
+4560182,0.23,Black,1
+4567887,0.08,Dark Bluish Gray,1
+4568393,0.11,Dark Blue,4
+4569135,1.03,Orange,2
+4569217,0.21,Dark Green,1
+4569733,0.17,Black,8
+4571078,0.60,Trans-Light Blue,1
+4578032,0.28,Dark Tan,1
+4581308,0.24,Red,1
+4584350,0.16,Black,1
+4595710,0.28,Dark Bluish Gray,2
+4599984,0.17,Black,1
+4613964,0.05,White,4
+4613982,0.06,Orange,1
+4618196,0.11,Dark Brown,1
+4618852,0.07,Black,3
+4619597,0.26,Black,1
+4619697,0.71,Flat Silver,1
+4620810,0.67,Trans-Clear,1
+4624186,0.22,Dark Bluish Gray,2
+4625146,0.13,Flat Silver,2
+4626904,0.13,Dark Tan,2
+4633691,0.19,Flat Silver,1
+4646865,0.28,Trans-Orange,21
+4650022,0.61,Black,2
+4650260,0.27,Light Bluish Gray,2
+4651524,0.05,Red,2
+4655243,0.05,Medium Azure,2
+4660876,0.56,Black,2
+4666604,0.25,Dark Bluish Gray,2
+6005715,0.80,Flat Silver,1
+6009014,0.23,Light Bluish Gray,1
+6009459,0.26,Orange,2
+6010831,0.26,Black,1
+6013826,0.27,Medium Azure,5
+6018773,0.16,Reddish Brown,1
+6022148,0.16,Orange,2
+6029206,0.55,Light Bluish Gray,2
+6035082,0.58,White,2
+6052126,0.18,Black,1
+6056272,0.12,White,4
+6058118,0.27,Black,1
+6058160,0.22,Flat Silver,1
+6065824,0.20,Light Bluish Gray,2
+6067913,0.17,Orange,6
+6072998,0.12,Red,1
+6092770,0.24,Orange,1
+6092873,0.09,White,1
+6096679,0.09,White,6
+6097042,0.26,Medium Azure,1
+6097492,0.22,Medium Azure,2
+6100054,0.51,Black,1
+6101304,0.23,Dark Blue,2
+6102138,0.15,Red,1
+6120639,0.22,Orange,4
+6123809,0.23,Light Bluish Gray,4
+6125672,0.06,Sand Green,2
+6126046,0.24,White,2
+6127734,0.10,Reddish Brown,1
+6130008,0.46,Yellow,1
+6135609,0.15,Dark Tan,1
+6138664,0.16,Reddish Brown,1
+6141588,0.13,Trans-Light Blue,1
+6141594,0.29,Medium Azure,2
+6141970,0.09,Pearl Gold,1
+6155068,0.48,Black,2
+6167576,1.12,Flat Silver,1
+6167644,0.13,Reddish Brown,1
+6167798,0.14,Light Bluish Gray,1
+6168615,0.18,Light Bluish Gray,2
+6168646,0.20,Black,5
+6173655,0.12,Medium Azure,2
+6174125,0.63,Bright Light Yellow,1
+6174917,0.24,Black,2
+6177699,0.16,Reddish Brown,1
+6184432,0.27,Sand Green,4
+6189082,0.22,Medium Azure,1
+6189130,0.13,Red,2
+6191630,0.17,Black,4
+6210270,0.12,Black,1
+6210399,0.16,Dark Turquoise,2
+6212077,0.22,Light Bluish Gray,2
+6213378,0.20,Light Bluish Gray,4
+6213781,0.25,Dark Turquoise,1
+6213785,0.13,Dark Turquoise,1
+6214807,0.22,Black,2
+6215539,0.12,Red,2
+6218823,0.21,White,2
+6219819,0.20,Red,2
+6221607,0.19,Dark Bluish Gray,3
+6221773,0.15,White,2
+6223596,0.25,Orange,2
+6226926,0.18,Orange,1
+6230233,0.05,Dark Bluish Gray,2
+6236213,0.31,Flat Silver,2
+6249415,0.10,Medium Azure,6
+6250020,0.13,Black,1
+6252704,0.11,Medium Azure,12
+6253231,0.64,Trans-Clear,2
+6254100,0.15,Dark Turquoise,1
+6256127,0.45,White,1
+6258069,0.20,Medium Azure,2
+6258831,0.14,Light Bluish Gray,2
+6263067,0.64,Red,1
+6263452,1.03,Light Bluish Gray,1
+6266231,0.08,Light Bluish Gray,4
+6271539,0.55,Light Bluish Gray,4
+6273588,0.19,Dark Blue,7
+6275732,0.12,Black,1
+6279875,0.49,Black,7
+6288614,0.29,Dark Orange,1
+6289797,0.58,White,1
+6296050,0.21,Medium Azure,1
+6309297,0.13,White,2
+6313188,0.20,Light Bluish Gray,1
+6317230,1.09,Pearl Titanium,1
+6321747,0.52,Light Bluish Gray,2
+6323161,0.28,Dark Turquoise,4
+6324143,0.22,Black,1
+6325254,0.56,Black,8
+6326478,0.54,Light Bluish Gray,1
+6329152,0.28,Light Bluish Gray,1
+6329580,0.15,White,2
+6329581,0.10,Light Bluish Gray,1
+6346092,0.27,Orange,6
+6346535,0.60,Black,2
+6347308,0.19,Red,4
+6347670,0.25,Medium Azure,4
+6348142,0.26,Medium Azure,2
+6365501,0.12,Medium Azure,2
+6365885,0.05,Reddish Brown,3
+6366436,0.15,Pearl Titanium,1
+6368880,0.23,Orange,2
+6369944,0.57,Dark Bluish Gray,2
+6371743,0.24,Black,1
+6373578,0.27,Trans-Light Blue,4
+6375781,0.14,Pearl Titanium,1
+6378416,0.05,White,1
+6382541,0.12,Olive Green,2
+6384069,0.15,Trans-Clear,1
+6387565,0.05,Orange,10
+6395400,0.20,Orange,2
+6396550,0.57,White,2
+6403650,0.06,Black,1
+6408542,0.23,Light Bluish Gray,2
+6423060,0.16,Medium Azure,2
+6424567,0.65,White,1
+6429054,0.10,Yellow,2
+6434413,0.27,[No Color/Any Color],1
+6434762,0.22,Orange,1
+6434773,0.14,Medium Azure,7
+6434882,0.59,Dark Turquoise,2
+6434911,1.14,Black,1
+6435265,0.24,Black,3
+6438254,0.16,Black,2
+6440878,0.36,White,1
+6443857,0.22,Dark Blue,1
+6443861,0.27,Black,1
+6446762,0.67,Dark Red,1
+6448949,0.19,White,4
+6452496,0.20,Orange,4
+6476480,0.55,Black,1
+6510070,0.20,Light Bluish Gray,1
+6510213,0.29,Dark Bluish Gray,2
+6514193,0.29,Trans-Yellow,4
+6514207,0.11,Trans-Clear,1
+6514236,0.11,Trans-Yellow,2
+6548255,0.08,White,4
+6548266,0.09,White,1
+6548277,0.15,White,4
+6548283,0.22,White,4
+6550139,0.11,White,2
+6550143,0.11,White,3
+6550176,0.26,White,2
+6552092,0.15,White,1
+6552100,0.06,White,2
+6552102,0.11,White,4
+6552103,0.13,White,1
+6552126,0.20,White,1
+6552167,0.16,White,3
+6552177,0.14,White,5
+6552189,0.07,White,2
+6554209,0.23,Dark Blue,2
+6554210,0.08,Dark Blue,1
+6554220,0.08,Dark Blue,1
+6603301,0.27,Medium Azure,6
+6603309,0.29,Medium Azure,2
+6603316,0.28,Medium Azure,2
+6603337,0.05,Medium Azure,3
+6603342,0.18,Medium Azure,20
+6603589,0.12,Medium Azure,6
+6615527,0.16,White,8
+6615560,0.24,White,1
+6619291,0.07,White,2
+6663097,0.43,Tan,1
+6663108,0.20,Black,2
+30395199,0.19,Dark Bluish Gray,1
+2000000016,0.19,Light Bluish Gray,1
+2000000017,0.21,Dark Blue,1
+2000000018,0.16,Dark Blue,1
+2000000019,0.16,Light Bluish Gray,1
