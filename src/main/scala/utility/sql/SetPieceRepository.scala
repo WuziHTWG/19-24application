@@ -1,8 +1,12 @@
 package utility.sql
 
+// import packages
+import classes.LegoSet
+import utility.Exception
+
+// import library
 import scalasql.*
 import SqliteDialect.*
-import classes.LegoSet
 
 private[sql] final class SetPieceRepository(client: DbClient):
     def addSetPieces(set: LegoSet): Unit = client.transaction { db =>
@@ -14,7 +18,7 @@ private[sql] final class SetPieceRepository(client: DbClient):
             )
             .headOption
             .getOrElse(
-                throw new NoSuchElementException(s"Set ${set.number} wurde nicht gefunden")
+                throw new Exception.SetNotFound(set.number)
             )
 
         set.pieces.foreach { pieceCount =>

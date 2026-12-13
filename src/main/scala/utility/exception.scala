@@ -26,15 +26,15 @@ object Exception:
     private def returnSuccessToTerminal(message: String): Unit =
         println(s"${ConsoleColors.GREEN}[success] $message${ConsoleColors.RESET}")
 
-    // set (_ => ()) as default
-    def handle[A](result: => Try[A]): Unit = handle(result)(_ => ())
+    // Evaluate the expression safely and discard its value by default.
+    def tryTo[A](result: => A): Unit = tryTo(result)(_ => ())
 
-    def handle[A](result: => Try[A])(onSuccess: A => Unit): Unit = Try(result).flatten match
-        case Success(value)     => onSuccess(value)
+    def tryTo[A](result: => A)(onSuccess: A => Unit): Unit = Try(result) match
+        case Success(value) => onSuccess(value)
         case Failure(exception) => returnFailureToTerminal(exception)
 
-    def finalHandle[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
-        case Success(value)     => returnSuccessToTerminal(msg(value))
+    def finalTryTo[A](result: => Try[A])(msg: A => String): Unit = Try(result).flatten match
+        case Success(value) => returnSuccessToTerminal(msg(value))
         case Failure(exception) => returnFailureToTerminal(exception)
 
     // CSV input and files
@@ -58,4 +58,9 @@ object Exception:
     // JSON output and file
     class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
-    // SQL
+    // SQL exceptions
+    class SetNotFound(setNumber: Int)
+        extends NoSuchElementException(s"Set $setNumber wurde nicht gefunden")
+
+    class PieceNotFound(partNumber: Int)
+        extends IllegalStateException(s"Teil $partNumber wurde nicht gefunden")

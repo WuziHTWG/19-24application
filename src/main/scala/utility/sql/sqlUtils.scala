@@ -1,12 +1,15 @@
 package utility.sql
 
+// import packages
+import classes.*
+import utility.Utility.*
+import utility.Exception
+
+import legoSetConverter.toLegoSets
+
+// import library
 import scalasql.*
 import SqliteDialect.*
-import classes.*
-import legoSetConverter.toLegoSets
-import utility.Utility.*
-import scala.util.{Failure, Success, Try}
-import utility.Exception
 
 private[sql] final class SqlUtils(client: DbClient):
     def getCategoryNames: List[String] =
@@ -37,15 +40,16 @@ private[sql] final class SqlUtils(client: DbClient):
             val setID = db
                 .run(LegoSetRow.select.filter(f => f.number === setNumber))
                 .headOption
-                .getOrElse(throw new NoSuchElementException(s"Set $setNumber wurde nicht gefunden"))
+                .getOrElse(throw new Exception.SetNotFound(setNumber))
             val pieces = db.run(LegoPieceRow.select).toList.map(pieces => pieces.partNumber -> pieces).toMap
             val pieceCount = db.run(LegoPieceCountRow.select.filter(f => f.setId === setID.id)).toList
 
             val setPieces: List[LegoPieceCount] = pieceCount.map { countRow =>
-                val pieceRow = pieces.getOrElse(
-                    countRow.piecePartNumber,
-                    throw new IllegalStateException(s"Teil ${countRow.piecePartNumber} wurde nicht gefunden")
-                )
+                val pieceRow =
+                    pieces.getOrElse(
+                        countRow.piecePartNumber,
+                        throw new Exception.PieceNotFound(countRow.piecePartNumber)
+                    )
                 LegoPieceCount(LegoPiece(pieceRow.partNumber, pieceRow.price, pieceRow.color), countRow.count)
             }
             setPieces
