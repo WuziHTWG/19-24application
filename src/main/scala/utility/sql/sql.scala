@@ -117,14 +117,12 @@ class SqlRepository(url: String) extends dataRepository:
                     set.pieces.foreach { pieceCount =>
                         val partNumber = pieceCount.piece.partNumber
 
-            category.sets.foreach { set =>
-                set.pieces.foreach { pieceCount =>
-                    val partNumber = pieceCount.piece.partNumber
+                        if !pieces.exists(_.partNumber == partNumber) then
+                            addPiece(pieceCount.piece)
+                    }
 
-                    if !pieces.exists(_.partNumber == partNumber) then addPiece(pieceCount.piece)
+                    if !sets.exists(_.number == set.number) then addSet(set, id)
+                    setPieceRepository.addSetPieces(set)
                 }
-
-                if !sets.exists(_.number == set.number) then addSet(set, id)
-                setPieceRepository.addSetPieces(set)
             }
         }) { _ => () }

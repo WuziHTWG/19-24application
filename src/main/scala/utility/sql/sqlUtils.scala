@@ -6,7 +6,7 @@ import classes.*
 import legoSetConverter.toLegoSets
 import utility.Utility.*
 import scala.util.{Failure, Success, Try}
-import utility.exception
+import utility.Exception
 
 private [sql] final class SqlUtils(client: DbClient):
     def getCategoryNames: List[String] =
