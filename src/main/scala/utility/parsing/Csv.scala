@@ -15,10 +15,10 @@ object Csv:
         Try {
             // try reading the sets /data/lego-sets.csv
             val setLines = os.read.lines(setsFile)
+            val expectedHeader = "setCategory,setNumber,setName,setPiecesFile"
 
             if setLines.head.trim.isEmpty then throw new Exception.EmptyCsvFile()
-            if setLines.head.trim != "setCategory,setNumber,setName,setPiecesFile" then
-                throw new Exception.InvalidCsvHeader(setLines.head.trim, "setCategory,setNumber,setName,setPiecesFile")
+            if setLines.head.trim != expectedHeader then throw new Exception.InvalidCsvHeader(setLines.head.trim, expectedHeader)
 
             val categories = mutable.LinkedHashMap.empty[String, mutable.ListBuffer[LegoSet]]
             val setNumbers = mutable.Set.empty[Int]
@@ -34,7 +34,8 @@ object Csv:
                                 setLine,
                                 "setCategory, setName and setPiecesFile are required"
                             )
-                        if !setNumbers.add(number) then throw new Exception.InvalidCsvRow(setLine, s"duplicate set number $number")
+                        if !setNumbers.add(number) then
+                            throw new Exception.InvalidCsvRow(setLine, s"duplicate set number $number")
 
                         // try reading the pieces /data/lego-sets-pieceList/setNumber.csv
                         val pieceFile = setsFile / os.up / os.RelPath(setPiecesFile)
@@ -120,13 +121,11 @@ object Csv:
                 if inQuotes && index + 1 < line.length && line.charAt(index + 1) == '"' then
                     field.append('"')
                     index += 1
-                else
-                    inQuotes = !inQuotes
+                else inQuotes = !inQuotes
             else if char == ',' && !inQuotes then
                 fields += field.toString.trim
                 field.clear()
-            else
-                field.append(char)
+            else field.append(char)
             index += 1
 
         fields += field.toString.trim

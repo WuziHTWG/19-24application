@@ -35,7 +35,7 @@ import utility.Utility.round
             sortPieces(SortDirection.HighToLow/LowToHigh)
             sortPrice(SortDirection.HighToLow/LowToHigh)
          */
-        db.sortPieces(SortDirection.LowToHigh).map { set =>
+        db.sortPrice(SortDirection.LowToHigh).map { set =>
             val pieceCount = set.pieces.map(_.count).sum
             val pricePerSet = round(set.pieces.map(p => p.count * p.piece.price.get).sum)
             ((set.name, pieceCount), pricePerSet)
