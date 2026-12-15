@@ -44,7 +44,7 @@ object Exception:
     // CSV input and files
     class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
 
-    class EmptyCsvFile extends IllegalArgumentException("No content was found .csv")
+    class EmptyCsvFile(file: String) extends IllegalArgumentException(s"No content was found in $file")
 
     class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
@@ -62,7 +62,7 @@ object Exception:
     // JSON output and file
     class OutputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
 
-    class EmptyJsonFile extends IllegalArgumentException("No content was found in .json")
+    class EmptyJsonFile(file: String) extends IllegalArgumentException(s"No content was found in $file")
 
     class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
