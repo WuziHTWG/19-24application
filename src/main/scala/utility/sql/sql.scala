@@ -102,6 +102,9 @@ class SqlRepository(url: String) extends dataRepository:
     def getPieceOfSet(setNumber: Int): List[LegoPieceCount] =
         sqlUtils.getPiecesOfSet(setNumber)
 
+    def getPriceOfSet(setNumber: Int): Double =
+        sqlUtils.getPriceOfSet(setNumber)
+
     // Importer Funktion
 
     def categoriesImp(categories: List[Category]): Unit =
