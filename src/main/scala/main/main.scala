@@ -5,9 +5,12 @@ import classes.*
 import utility.*, parsing.*, sql.SqlRepository
 import utility.Utility.round
 
-@main def main: Unit =
-
+object DB:
     val db = new SqlRepository("jdbc:sqlite:data/lego.db") // !!DO NOT TOUCH!!
+
+@main def main: Unit =
+    import DB.*
+    // val db = new SqlRepository("jdbc:sqlite:data/lego.db") // !!DO NOT TOUCH!!
     val setsInput = os.pwd / "data" / "lego-sets.csv"
     val output = os.pwd / "data" / "lego-sets.json"
 
