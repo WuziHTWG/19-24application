@@ -25,16 +25,14 @@ import utility.Utility.round
         list => list.map(category => db.addCategory(category))
      */
     // println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
-    println(db.getCategoryNames)
-    // println(db.getCategoryNames.map(f => db.getSetsOfCategory(f).map(f => f.number).map(f => db.getPieceOfSet(f))).flatten.flatten)
-    println(db.pieces.length)
-
-    Exception.tryTo {
+    // println(db.getPieceOfSet(75447))
+    println(db.getPriceOfSet(75447))
+    /*Exception.tryTo {
         /*  sorting methods can be used here, default: "db.sets.map { set => ... }"
             sortName(SortDirection.Alphabet/Reverse)
             sortPieces(SortDirection.HighToLow/LowToHigh)
             sortPrice(SortDirection.HighToLow/LowToHigh)
-         */
+     */
         db.sortPrice(SortDirection.LowToHigh).map { set =>
             val pieceCount = set.pieces.map(_.count).sum
             val pricePerSet = round(set.pieces.map(p => p.count * p.piece.price.get).sum)
@@ -50,4 +48,4 @@ import utility.Utility.round
                 s"(name: \"${setName.padTo(nameWidth, ' ')}\", pieces: ${" " * (countWidth - count.length)}$count, price: $formattedPrice€)"
             }
             .foreach(println)
-    }
+    }*/

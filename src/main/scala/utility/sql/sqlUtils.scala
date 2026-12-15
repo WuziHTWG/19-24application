@@ -54,3 +54,13 @@ private[sql] final class SqlUtils(client: DbClient):
             }
             setPieces
         }
+    def getPriceOfSet(setNumber: Int): Double =
+        client.transaction { db =>
+            val piece = db.run(
+                LegoSetRow.select
+                    .filter(_.number === setNumber)
+                    .join(LegoPieceCountRow)((a, b) => a.id === b.setId)
+                    .join(LegoPieceRow)((a, c) => a._2.piecePartNumber === c.partNumber)
+            )
+            round(piece.map(f => f._2.count * f._3.price.get).sum)
+        }
