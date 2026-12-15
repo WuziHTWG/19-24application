@@ -44,9 +44,9 @@ object Exception:
     // CSV input and files
     class InputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
 
-    class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
+    class EmptyCsvFile extends IllegalArgumentException("No content was found .csv")
 
-    class EmptyCsvFile extends IllegalArgumentException("No content was found in file")
+    class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
     // CSV structure and data
     class InvalidCsvHeader(fetched: String, expected: String) extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
@@ -60,6 +60,10 @@ object Exception:
     class CategoryNotFound(category: String) extends IllegalStateException(s"'$category' wurde nach dem Anlegen nicht gefunden")
 
     // JSON output and file
+    class OutputFileNotFound(path: os.Path) extends IllegalArgumentException(s"$path")
+
+    class EmptyJsonFile extends IllegalArgumentException("No content was found in .json")
+
     class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
     // SQL exceptions
@@ -67,4 +71,4 @@ object Exception:
         extends NoSuchElementException(s"Set $setNumber wurde nicht gefunden")
 
     class PieceNotFound(partNumber: Int)
-        extends IllegalStateException(s"Teil $partNumber wurde nicht gefunden")
+        extends NoSuchElementException(s"Teil $partNumber wurde nicht gefunden")
