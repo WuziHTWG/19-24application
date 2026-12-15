@@ -1,383 +1,301 @@
-category,number,name,partNumber,price,color,count
-Technic,42151,Bugatti Bolide,244526,,Black,1
-Technic,42151,Bugatti Bolide,302326,,Black,5
-Technic,42151,Bugatti Bolide,302426,,Black,2
-Technic,42151,Bugatti Bolide,306826,,Black,3
-Technic,42151,Bugatti Bolide,306926,,Black,3
-Technic,42151,Bugatti Bolide,307026,,Black,1
-Technic,42151,Bugatti Bolide,366626,,Black,1
-Technic,42151,Bugatti Bolide,416226,,Black,4
-Technic,42151,Bugatti Bolide,4180508,,Black,1
-Technic,42151,Bugatti Bolide,4180536,,Black,1
-Technic,42151,Bugatti Bolide,4184286,,Black,2
-Technic,42151,Bugatti Bolide,4504382,,Black,1
-Technic,42151,Bugatti Bolide,4558170,,Black,4
-Technic,42151,Bugatti Bolide,6037746,,Black,5
-Technic,42151,Bugatti Bolide,6047276,,Black,1
-Technic,42151,Bugatti Bolide,6092585,,Black,3
-Technic,42151,Bugatti Bolide,6093525,,Black,4
-Technic,42151,Bugatti Bolide,6146220,,Black,4
-Technic,42151,Bugatti Bolide,6182551,,Black,2
-Technic,42151,Bugatti Bolide,6192309,,Black,4
-Technic,42151,Bugatti Bolide,6278152,,Black,2
-Technic,42151,Bugatti Bolide,6284070,,Black,4
-Technic,42151,Bugatti Bolide,6388352,,Black,1
-Technic,42151,Bugatti Bolide,370526,,Black,7
-Technic,42151,Bugatti Bolide,370626,,Black,3
-Technic,42151,Bugatti Bolide,4109810,,Black,25
-Technic,42151,Bugatti Bolide,4142135,,Black,5
-Technic,42151,Bugatti Bolide,4142822,,Black,2
-Technic,42151,Bugatti Bolide,4142823,,Black,4
-Technic,42151,Bugatti Bolide,4177431,,Black,3
-Technic,42151,Bugatti Bolide,4177444,,Black,4
-Technic,42151,Bugatti Bolide,4218868,,Black,4
-Technic,42151,Bugatti Bolide,4495935,,Black,7
-Technic,42151,Bugatti Bolide,4512363,,Black,2
-Technic,42151,Bugatti Bolide,4522933,,Black,2
-Technic,42151,Bugatti Bolide,4542573,,Black,1
-Technic,42151,Bugatti Bolide,4552347,,Black,1
-Technic,42151,Bugatti Bolide,4558731,,Black,1
-Technic,42151,Bugatti Bolide,4558774,,Black,1
-Technic,42151,Bugatti Bolide,4645732,,Black,4
-Technic,42151,Bugatti Bolide,6029578,,Black,1
-Technic,42151,Bugatti Bolide,6089119,,Black,14
-Technic,42151,Bugatti Bolide,6099801,,Black,10
-Technic,42151,Bugatti Bolide,6121485,,Black,18
-Technic,42151,Bugatti Bolide,6132744,,Black,3
-Technic,42151,Bugatti Bolide,6163980,,Black,2
-Technic,42151,Bugatti Bolide,6173119,,Black,4
-Technic,42151,Bugatti Bolide,6253260,,Black,4
-Technic,42151,Bugatti Bolide,6261371,,Black,24
-Technic,42151,Bugatti Bolide,6261386,,Black,3
-Technic,42151,Bugatti Bolide,6265091,,Black,4
-Technic,42151,Bugatti Bolide,6271346,,Black,6
-Technic,42151,Bugatti Bolide,6271825,,Black,6
-Technic,42151,Bugatti Bolide,6271869,,Black,9
-Technic,42151,Bugatti Bolide,6273708,,Black,4
-Technic,42151,Bugatti Bolide,6276951,,Black,3
-Technic,42151,Bugatti Bolide,6279875,,Black,115
-Technic,42151,Bugatti Bolide,6280394,,Black,5
-Technic,42151,Bugatti Bolide,6282140,,Black,23
-Technic,42151,Bugatti Bolide,6284699,,Black,8
-Technic,42151,Bugatti Bolide,6286381,,Black,1
-Technic,42151,Bugatti Bolide,6316923,,Black,4
-Technic,42151,Bugatti Bolide,6319983,,Black,4
-Technic,42151,Bugatti Bolide,6321745,,Black,8
-Technic,42151,Bugatti Bolide,6326047,,Black,2
-Technic,42151,Bugatti Bolide,6327430,,Black,1
-Technic,42151,Bugatti Bolide,6327548,,Black,2
-Technic,42151,Bugatti Bolide,6328175,,Black,2
-Technic,42151,Bugatti Bolide,6331026,,Black,2
-Technic,42151,Bugatti Bolide,6331716,,Black,4
-Technic,42151,Bugatti Bolide,6331723,,Black,16
-Technic,42151,Bugatti Bolide,6338428,,Black,38
-Technic,42151,Bugatti Bolide,6349281,,Black,5
-Technic,42151,Bugatti Bolide,6362991,,Black,4
-Technic,42151,Bugatti Bolide,6366229,,Black,2
-Technic,42151,Bugatti Bolide,6396456,,Black,4
-Technic,42151,Bugatti Bolide,6400129,,Black,1
-Technic,42151,Bugatti Bolide,6400130,,Black,1
-Technic,42151,Bugatti Bolide,6408176,,Black,5
-Technic,42151,Bugatti Bolide,6426356,,Black,1
-Technic,42151,Bugatti Bolide,6426357,,Black,1
-Technic,42151,Bugatti Bolide,6426358,,Black,1
-Technic,42151,Bugatti Bolide,6426589,,Black,6
-Technic,42151,Bugatti Bolide,6426590,,Black,6
-Technic,42151,Bugatti Bolide,6426603,,Black,6
-Technic,42151,Bugatti Bolide,6426604,,Black,6
-Technic,42151,Bugatti Bolide,6432743,,Black,2
-Technic,42151,Bugatti Bolide,6510081,,Black,6
-Technic,42151,Bugatti Bolide,6510087,,Black,6
-Technic,42151,Bugatti Bolide,6510092,,Black,5
-Technic,42151,Bugatti Bolide,6510991,,Black,6
-Technic,42151,Bugatti Bolide,6513874,,Black,6
-Technic,42151,Bugatti Bolide,4565452,,Brick Yellow,3
-Technic,42151,Bugatti Bolide,4206482,,Bright Blue,21
-Technic,42151,Bugatti Bolide,6299413,,Bright Blue,39
-Technic,42151,Bugatti Bolide,6350694,,Bright Red,7
-Technic,42151,Bugatti Bolide,4142865,,Bright Red,27
-Technic,42151,Bugatti Bolide,6209519,,Bright Red,12
-Technic,42151,Bugatti Bolide,6378120,,Bright Red,47
-Technic,42151,Bugatti Bolide,6286380,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6431479,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,4144022,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,4153707,,Bright Yellow,1
-Technic,42151,Bugatti Bolide,4187122,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,4519010,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6115616,,Bright Yellow,1
-Technic,42151,Bugatti Bolide,6130007,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6130008,,Bright Yellow,1
-Technic,42151,Bugatti Bolide,6130009,,Bright Yellow,1
-Technic,42151,Bugatti Bolide,6130012,,Bright Yellow,1
-Technic,42151,Bugatti Bolide,6327559,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6334491,,Bright Yellow,1
-Technic,42151,Bugatti Bolide,6352653,,Bright Yellow,3
-Technic,42151,Bugatti Bolide,6352686,,Bright Yellow,3
-Technic,42151,Bugatti Bolide,6430389,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6430392,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6430542,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6430834,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6431151,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6431477,,Bright Yellow,8
-Technic,42151,Bugatti Bolide,6431480,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6510995,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6513879,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,6523010,,Bright Yellow,2
-Technic,42151,Bugatti Bolide,4210686,,Dark Stone Grey,2
-Technic,42151,Bugatti Bolide,4210751,,Dark Stone Grey,2
-Technic,42151,Bugatti Bolide,4210759,,Dark Stone Grey,4
-Technic,42151,Bugatti Bolide,4499858,,Dark Stone Grey,1
-Technic,42151,Bugatti Bolide,4508553,,Dark Stone Grey,2
-Technic,42151,Bugatti Bolide,4603472,,Dark Stone Grey,2
-Technic,42151,Bugatti Bolide,6083620,,Dark Stone Grey,3
-Technic,42151,Bugatti Bolide,6135014,,Dark Stone Grey,1
-Technic,42151,Bugatti Bolide,6268008,,Dark Stone Grey,2
-Technic,42151,Bugatti Bolide,6271830,,Dark Stone Grey,2
-Technic,42151,Bugatti Bolide,6276984,,Dark Stone Grey,4
-Technic,42151,Bugatti Bolide,6327561,,Dark Stone Grey,4
-Technic,42151,Bugatti Bolide,6391550,,Dark Stone Grey,1
-Technic,42151,Bugatti Bolide,6395635,,Dark Stone Grey,12
-Technic,42151,Bugatti Bolide,6431478,,Dark Stone Grey,1
-Technic,42151,Bugatti Bolide,6315333,,Earth Blue,1
-Technic,42151,Bugatti Bolide,4211639,,Medium Stone Grey,5
-Technic,42151,Bugatti Bolide,4211714,,Medium Stone Grey,4
-Technic,42151,Bugatti Bolide,4211815,,Medium Stone Grey,11
-Technic,42151,Bugatti Bolide,4512360,,Medium Stone Grey,4
-Technic,42151,Bugatti Bolide,4535768,,Medium Stone Grey,2
-Technic,42151,Bugatti Bolide,4542577,,Medium Stone Grey,4
-Technic,42151,Bugatti Bolide,6102449,,Medium Stone Grey,3
-Technic,42151,Bugatti Bolide,6123815,,Medium Stone Grey,2
-Technic,42151,Bugatti Bolide,6265089,,Medium Stone Grey,2
-Technic,42151,Bugatti Bolide,6271165,,Medium Stone Grey,36
-Technic,42151,Bugatti Bolide,6273724,,Medium Stone Grey,9
-Technic,42151,Bugatti Bolide,6275844,,Medium Stone Grey,9
-Technic,42151,Bugatti Bolide,6282158,,Medium Stone Grey,2
-Technic,42151,Bugatti Bolide,6346487,,Medium Stone Grey,2
-Technic,42151,Bugatti Bolide,6135494,,Reddish Brown,21
-Technic,42151,Bugatti Bolide,6251539,,Titanium Metallic,2
-Technic,42151,Bugatti Bolide,6167284,,Transparent Red,4
-Technic,42151,Bugatti Bolide,6507880,,Transparent Red,4
-Technic,42154,2022 Ford GT,243126,,Black,2
-Technic,42154,2022 Ford GT,302126,,Black,2
-Technic,42154,2022 Ford GT,303426,,Black,2
-Technic,42154,2022 Ford GT,362326,,Black,2
-Technic,42154,2022 Ford GT,4504382,,Black,2
-Technic,42154,2022 Ford GT,4541191,,Black,4
-Technic,42154,2022 Ford GT,4558170,,Black,1
-Technic,42154,2022 Ford GT,4647286,,Black,2
-Technic,42154,2022 Ford GT,6009018,,Black,1
-Technic,42154,2022 Ford GT,6024730,,Black,2
-Technic,42154,2022 Ford GT,6070695,,Black,1
-Technic,42154,2022 Ford GT,6114987,,Black,2
-Technic,42154,2022 Ford GT,6162892,,Black,2
-Technic,42154,2022 Ford GT,6168620,,Black,2
-Technic,42154,2022 Ford GT,6192309,,Black,3
-Technic,42154,2022 Ford GT,6210270,,Black,2
-Technic,42154,2022 Ford GT,6256435,,Black,2
-Technic,42154,2022 Ford GT,6271358,,Black,2
-Technic,42154,2022 Ford GT,6280168,,Black,2
-Technic,42154,2022 Ford GT,6299938,,Black,1
-Technic,42154,2022 Ford GT,370526,,Black,11
-Technic,42154,2022 Ford GT,370626,,Black,2
-Technic,42154,2022 Ford GT,4142822,,Black,4
-Technic,42154,2022 Ford GT,4177431,,Black,4
-Technic,42154,2022 Ford GT,4495935,,Black,6
-Technic,42154,2022 Ford GT,4501290,,Black,2
-Technic,42154,2022 Ford GT,4512363,,Black,15
-Technic,42154,2022 Ford GT,4522933,,Black,2
-Technic,42154,2022 Ford GT,4542573,,Black,1
-Technic,42154,2022 Ford GT,4645732,,Black,4
-Technic,42154,2022 Ford GT,6016154,,Black,1
-Technic,42154,2022 Ford GT,6029578,,Black,3
-Technic,42154,2022 Ford GT,6035364,,Black,4
-Technic,42154,2022 Ford GT,6089119,,Black,18
-Technic,42154,2022 Ford GT,6121485,,Black,21
-Technic,42154,2022 Ford GT,6163980,,Black,8
-Technic,42154,2022 Ford GT,6173119,,Black,4
-Technic,42154,2022 Ford GT,6208345,,Black,1
-Technic,42154,2022 Ford GT,6261371,,Black,8
-Technic,42154,2022 Ford GT,6261386,,Black,2
-Technic,42154,2022 Ford GT,6265091,,Black,25
-Technic,42154,2022 Ford GT,6268905,,Black,2
-Technic,42154,2022 Ford GT,6271346,,Black,4
-Technic,42154,2022 Ford GT,6271825,,Black,14
-Technic,42154,2022 Ford GT,6271869,,Black,8
-Technic,42154,2022 Ford GT,6276858,,Black,4
-Technic,42154,2022 Ford GT,6278412,,Black,1
-Technic,42154,2022 Ford GT,6279875,,Black,202
-Technic,42154,2022 Ford GT,6280394,,Black,2
-Technic,42154,2022 Ford GT,6282140,,Black,12
-Technic,42154,2022 Ford GT,6284699,,Black,10
-Technic,42154,2022 Ford GT,6286381,,Black,4
-Technic,42154,2022 Ford GT,6291068,,Black,2
-Technic,42154,2022 Ford GT,6295161,,Black,1
-Technic,42154,2022 Ford GT,6313520,,Black,2
-Technic,42154,2022 Ford GT,6315899,,Black,1
-Technic,42154,2022 Ford GT,6316923,,Black,3
-Technic,42154,2022 Ford GT,6319983,,Black,2
-Technic,42154,2022 Ford GT,6321716,,Black,1
-Technic,42154,2022 Ford GT,6321745,,Black,5
-Technic,42154,2022 Ford GT,6325521,,Black,2
-Technic,42154,2022 Ford GT,6327430,,Black,1
-Technic,42154,2022 Ford GT,6327548,,Black,11
-Technic,42154,2022 Ford GT,6331026,,Black,10
-Technic,42154,2022 Ford GT,6331570,,Black,2
-Technic,42154,2022 Ford GT,6349281,,Black,2
-Technic,42154,2022 Ford GT,6362991,,Black,2
-Technic,42154,2022 Ford GT,6377025,,Black,2
-Technic,42154,2022 Ford GT,6396456,,Black,1
-Technic,42154,2022 Ford GT,6396457,,Black,1
-Technic,42154,2022 Ford GT,6414768,,Black,4
-Technic,42154,2022 Ford GT,6426589,,Black,4
-Technic,42154,2022 Ford GT,6426590,,Black,3
-Technic,42154,2022 Ford GT,6457112,,Black,8
-Technic,42154,2022 Ford GT,6457282,,Black,2
-Technic,42154,2022 Ford GT,6510991,,Black,4
-Technic,42154,2022 Ford GT,6513874,,Black,3
-Technic,42154,2022 Ford GT,4565452,,Brick Yellow,4
-Technic,42154,2022 Ford GT,6013938,,Brick Yellow,5
-Technic,42154,2022 Ford GT,6321305,,Brick Yellow,6
-Technic,42154,2022 Ford GT,6346517,,Brick Yellow,2
-Technic,42154,2022 Ford GT,6355727,,Brick Yellow,2
-Technic,42154,2022 Ford GT,4206482,,Bright Blue,92
-Technic,42154,2022 Ford GT,6299413,,Bright Blue,61
-Technic,42154,2022 Ford GT,6396479,,Bright Blue,1
-Technic,42154,2022 Ford GT,6457113,,Bright Blue,1
-Technic,42154,2022 Ford GT,4142865,,Bright Red,57
-Technic,42154,2022 Ford GT,6130002,,Bright Red,1
-Technic,42154,2022 Ford GT,6130004,,Bright Red,4
-Technic,42154,2022 Ford GT,6209519,,Bright Red,27
-Technic,42154,2022 Ford GT,6271820,,Bright Red,11
-Technic,42154,2022 Ford GT,6276963,,Bright Red,4
-Technic,42154,2022 Ford GT,6360104,,Bright Red,7
-Technic,42154,2022 Ford GT,4112203,,Bright Yellow,6
-Technic,42154,2022 Ford GT,4119474,,Bright Yellow,2
-Technic,42154,2022 Ford GT,6130008,,Bright Yellow,2
-Technic,42154,2022 Ford GT,6130009,,Bright Yellow,1
-Technic,42154,2022 Ford GT,6149993,,Bright Yellowish Green,1
-Technic,42154,2022 Ford GT,4210639,,Dark Stone Grey,1
-Technic,42154,2022 Ford GT,4211111,,Dark Stone Grey,1
-Technic,42154,2022 Ford GT,6215212,,Dark Stone Grey,3
-Technic,42154,2022 Ford GT,4210686,,Dark Stone Grey,3
-Technic,42154,2022 Ford GT,4499858,,Dark Stone Grey,2
-Technic,42154,2022 Ford GT,4508553,,Dark Stone Grey,1
-Technic,42154,2022 Ford GT,4525184,,Dark Stone Grey,1
-Technic,42154,2022 Ford GT,4542576,,Dark Stone Grey,2
-Technic,42154,2022 Ford GT,4552349,,Dark Stone Grey,4
-Technic,42154,2022 Ford GT,4610374,,Dark Stone Grey,2
-Technic,42154,2022 Ford GT,4610378,,Dark Stone Grey,2
-Technic,42154,2022 Ford GT,4629920,,Dark Stone Grey,4
-Technic,42154,2022 Ford GT,4645730,,Dark Stone Grey,1
-Technic,42154,2022 Ford GT,6005331,,Dark Stone Grey,4
-Technic,42154,2022 Ford GT,6083620,,Dark Stone Grey,18
-Technic,42154,2022 Ford GT,6167281,,Dark Stone Grey,4
-Technic,42154,2022 Ford GT,6273715,,Dark Stone Grey,6
-Technic,42154,2022 Ford GT,6359227,,Dark Stone Grey,2
-Technic,42154,2022 Ford GT,6370946,,Dark Stone Grey,2
-Technic,42154,2022 Ford GT,6375679,,Dark Stone Grey,10
-Technic,42154,2022 Ford GT,6395635,,Dark Stone Grey,29
-Technic,42154,2022 Ford GT,6432397,,Dark Stone Grey,5
-Technic,42154,2022 Ford GT,4184108,,Earth Blue,4
-Technic,42154,2022 Ford GT,4540280,,Earth Blue,2
-Technic,42154,2022 Ford GT,6094143,,Earth Blue,2
-Technic,42154,2022 Ford GT,6103985,,Earth Blue,1
-Technic,42154,2022 Ford GT,6214811,,Earth Blue,1
-Technic,42154,2022 Ford GT,6214812,,Earth Blue,1
-Technic,42154,2022 Ford GT,6426364,,Earth Blue,1
-Technic,42154,2022 Ford GT,6151070,,Earth Blue,2
-Technic,42154,2022 Ford GT,6174850,,Earth Blue,4
-Technic,42154,2022 Ford GT,6174851,,Earth Blue,4
-Technic,42154,2022 Ford GT,6217673,,Earth Blue,2
-Technic,42154,2022 Ford GT,6217683,,Earth Blue,6
-Technic,42154,2022 Ford GT,6218005,,Earth Blue,1
-Technic,42154,2022 Ford GT,6218007,,Earth Blue,1
-Technic,42154,2022 Ford GT,6225776,,Earth Blue,2
-Technic,42154,2022 Ford GT,6271839,,Earth Blue,9
-Technic,42154,2022 Ford GT,6279908,,Earth Blue,2
-Technic,42154,2022 Ford GT,6317655,,Earth Blue,1
-Technic,42154,2022 Ford GT,6344867,,Earth Blue,24
-Technic,42154,2022 Ford GT,6352645,,Earth Blue,6
-Technic,42154,2022 Ford GT,6352664,,Earth Blue,6
-Technic,42154,2022 Ford GT,6411452,,Earth Blue,2
-Technic,42154,2022 Ford GT,6415056,,Earth Blue,5
-Technic,42154,2022 Ford GT,6415057,,Earth Blue,5
-Technic,42154,2022 Ford GT,6420960,,Earth Blue,6
-Technic,42154,2022 Ford GT,6434411,,Earth Blue,8
-Technic,42154,2022 Ford GT,6434414,,Earth Blue,22
-Technic,42154,2022 Ford GT,6434417,,Earth Blue,4
-Technic,42154,2022 Ford GT,6434419,,Earth Blue,8
-Technic,42154,2022 Ford GT,6434420,,Earth Blue,3
-Technic,42154,2022 Ford GT,6434422,,Earth Blue,4
-Technic,42154,2022 Ford GT,6434424,,Earth Blue,6
-Technic,42154,2022 Ford GT,6434425,,Earth Blue,25
-Technic,42154,2022 Ford GT,6434559,,Earth Blue,2
-Technic,42154,2022 Ford GT,6434562,,Earth Blue,6
-Technic,42154,2022 Ford GT,6434563,,Earth Blue,14
-Technic,42154,2022 Ford GT,6434565,,Earth Blue,3
-Technic,42154,2022 Ford GT,6434566,,Earth Blue,2
-Technic,42154,2022 Ford GT,6434567,,Earth Blue,1
-Technic,42154,2022 Ford GT,6434568,,Earth Blue,1
-Technic,42154,2022 Ford GT,6434570,,Earth Blue,3
-Technic,42154,2022 Ford GT,6437883,,Earth Blue,12
-Technic,42154,2022 Ford GT,6437884,,Earth Blue,22
-Technic,42154,2022 Ford GT,6437967,,Earth Blue,2
-Technic,42154,2022 Ford GT,6437973,,Earth Blue,2
-Technic,42154,2022 Ford GT,6510989,,Earth Blue,5
-Technic,42154,2022 Ford GT,6513872,,Earth Blue,5
-Technic,42154,2022 Ford GT,6248079,,Medium Blue,2
-Technic,42154,2022 Ford GT,4211397,,Medium Stone Grey,3
-Technic,42154,2022 Ford GT,4211399,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,4211481,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,6004990,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,6066097,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,4211375,,Medium Stone Grey,6
-Technic,42154,2022 Ford GT,4211639,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,4211651,,Medium Stone Grey,9
-Technic,42154,2022 Ford GT,4211713,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,4211805,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,4211807,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,4211815,,Medium Stone Grey,47
-Technic,42154,2022 Ford GT,4540797,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,4667578,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,6000018,,Medium Stone Grey,6
-Technic,42154,2022 Ford GT,6055519,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,6123815,,Medium Stone Grey,12
-Technic,42154,2022 Ford GT,6169984,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,6173127,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,6247352,,Medium Stone Grey,4
-Technic,42154,2022 Ford GT,6262905,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,6271165,,Medium Stone Grey,10
-Technic,42154,2022 Ford GT,6271815,,Medium Stone Grey,4
-Technic,42154,2022 Ford GT,6273212,,Medium Stone Grey,5
-Technic,42154,2022 Ford GT,6276969,,Medium Stone Grey,5
-Technic,42154,2022 Ford GT,6279023,,Medium Stone Grey,3
-Technic,42154,2022 Ford GT,6280396,,Medium Stone Grey,4
-Technic,42154,2022 Ford GT,6321747,,Medium Stone Grey,27
-Technic,42154,2022 Ford GT,6331428,,Medium Stone Grey,4
-Technic,42154,2022 Ford GT,6331441,,Medium Stone Grey,8
-Technic,42154,2022 Ford GT,6338962,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,6345502,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,6348143,,Medium Stone Grey,8
-Technic,42154,2022 Ford GT,6360043,,Medium Stone Grey,9
-Technic,42154,2022 Ford GT,6408168,,Medium Stone Grey,1
-Technic,42154,2022 Ford GT,6408171,,Medium Stone Grey,2
-Technic,42154,2022 Ford GT,6135494,,Reddish Brown,6
-Technic,42154,2022 Ford GT,6159763,,Reddish Brown,7
-Technic,42154,2022 Ford GT,6311435,,Sand Yellow,1
-Technic,42154,2022 Ford GT,6353017,,Transparent,6
-Technic,42154,2022 Ford GT,6514435,,Transparent,6
-Technic,42154,2022 Ford GT,6499851,,Transparent,1
-Technic,42154,2022 Ford GT,6245303,,Transparent Red,2
-Technic,42154,2022 Ford GT,663601,,White,1
-Technic,42154,2022 Ford GT,6156667,,White,1
-Technic,42154,2022 Ford GT,4208160,,White,2
-Technic,42154,2022 Ford GT,4495927,,White,5
-Technic,42154,2022 Ford GT,6177114,,White,12
-Technic,42154,2022 Ford GT,6271824,,White,2
-Technic,42154,2022 Ford GT,6289797,,White,1
-Technic,42154,2022 Ford GT,6332573,,White,8
-Technic,42154,2022 Ford GT,6334548,,White,2
-Technic,42154,2022 Ford GT,6346389,,White,8
-Technic,42154,2022 Ford GT,6360263,,White,17
-Technic,42154,2022 Ford GT,6388018,,White,5
-Technic,42154,2022 Ford GT,6384681,,White Glow,1
+setCategory,setNumber,setName,setPiecesFile
+City,60478,"Cement Mixer",lego-sets-pieceList/60478.csv
+City,60480,"Yellow Backhoe Loader",lego-sets-pieceList/60480.csv
+City,60489,"Jet vs. Car",lego-sets-pieceList/60489.csv
+City,60490,"Snowplow",lego-sets-pieceList/60490.csv
+City,60493,"F1 Display Truck with Audi F1 Race Car",lego-sets-pieceList/60493.csv
+City,60494,"Dump Truck & Front End Loader",lego-sets-pieceList/60494.csv
+City,60495,"Recycling Truck",lego-sets-pieceList/60495.csv
+City,60496,"Pizza Delivery Experience with Vehicles",lego-sets-pieceList/60496.csv
+City,60497,"Drive-Through Car Wash",lego-sets-pieceList/60497.csv
+City,60499,"Airport Fire Truck",lego-sets-pieceList/60499.csv
+City,60500,"The LEGO Van",lego-sets-pieceList/60500.csv
+City,60501,"Lava Land Roller Coaster Park",lego-sets-pieceList/60501.csv
+City,60502,"Airport with Airplane",lego-sets-pieceList/60502.csv
+City,60503,"Coast Guard Helicopter",lego-sets-pieceList/60503.csv
+City,60504,"Coast Guard Rescue Boat & Helicopter",lego-sets-pieceList/60504.csv
+City,60505,"Airplane, Service Truck & Hovercraft Remix",lego-sets-pieceList/60505.csv
+City,60506,"Classic Beach Tram",lego-sets-pieceList/60506.csv
+City,60508,"Police Train Heist",lego-sets-pieceList/60508.csv
+City,60509,"Harbor Freight Train with Crane & Truck",lego-sets-pieceList/60509.csv
+City,60511,"Vintage Steam Train",lego-sets-pieceList/60511.csv
+City,60512,"Mountain Bike Adventure Van",lego-sets-pieceList/60512.csv
+City,60443,"F1 Pit Stop & Pit Crew with Ferrari Car",lego-sets-pieceList/60443.csv
+City,60444,"F1 Garage & Mercedes-AMG & Alpine Cars",lego-sets-pieceList/60444.csv
+City,60445,"F1 Truck with RB20 & AMR24 F1 Cars",lego-sets-pieceList/60445.csv
+City,60446,"Modular Galactic Spaceship",lego-sets-pieceList/60446.csv
+City,60447,"Off-Road 4x4 Mountain Truck",lego-sets-pieceList/60447.csv
+City,60449,"Off-Road Police Car Chase",lego-sets-pieceList/60449.csv
+City,60454,"Holiday Adventure Camper Van",lego-sets-pieceList/60454.csv
+City,60456,"Police Boat Chase",lego-sets-pieceList/60456.csv
+City,60457,"Custom Police Car Garage",lego-sets-pieceList/60457.csv
+City,60460,"No Limits: Race Car Ramp Track",lego-sets-pieceList/60460.csv
+City,60462,"Helicopter, Fire Truck & Submarine Remix",lego-sets-pieceList/60462.csv
+City,60465,"Emergency Air Ambulance Airplane",lego-sets-pieceList/60465.csv
+City,60466,"Yellow Bulldozer",lego-sets-pieceList/60466.csv
+City,60467,"Heavy-Duty Recovery Tow Truck with Crane",lego-sets-pieceList/60467.csv
+City,60469,"Central Train Station",lego-sets-pieceList/60469.csv
+City,60470,"Explorer Train",lego-sets-pieceList/60470.csv
+City,60471,"Arctic Explorer Science Lab Truck",lego-sets-pieceList/60471.csv
+City,60472,"Scrapyard with Cars",lego-sets-pieceList/60472.csv
+City,60473,"The City Tower",lego-sets-pieceList/60473.csv
+City,60474,"F1 Grid with VCARB & Sauber Race Cars",lego-sets-pieceList/60474.csv
+City,60406,"Race Car and Car Carrier Truck",lego-sets-pieceList/60406.csv
+City,60407,"Red Double-Decker Sightseeing Bus",lego-sets-pieceList/60407.csv
+City,60408,"Car Transporter Truck with Sports Cars",lego-sets-pieceList/60408.csv
+City,60409,"Yellow Mobile Construction Crane",lego-sets-pieceList/60409.csv
+City,60412,"4x4 Fire Engine with Rescue Boat",lego-sets-pieceList/60412.csv
+City,60413,"Fire Rescue Plane",lego-sets-pieceList/60413.csv
+City,60414,"Fire Station with Fire Truck",lego-sets-pieceList/60414.csv
+City,60417,"Police Speedboat and Crooks' Hideout",lego-sets-pieceList/60417.csv
+City,60418,"Police Mobile Crime Lab Truck",lego-sets-pieceList/60418.csv
+City,60419,"Police Prison Island",lego-sets-pieceList/60419.csv
+City,60420,"Yellow Construction Excavator",lego-sets-pieceList/60420.csv
+City,60421,"Robot World Roller-Coaster Park",lego-sets-pieceList/60421.csv
+City,60422,"Seaside Harbor with Cargo Ship",lego-sets-pieceList/60422.csv
+City,60423,"Downtown Streetcar and Station",lego-sets-pieceList/60423.csv
+City,60426,"Jungle Explorer Off-Road Truck",lego-sets-pieceList/60426.csv
+City,60430,"Interstellar Spaceship",lego-sets-pieceList/60430.csv
+City,60431,"Space Explorer Rover and Alien Life",lego-sets-pieceList/60431.csv
+City,60432,"Command Rover and Crane Loader",lego-sets-pieceList/60432.csv
+City,60433,"Modular Space Station",lego-sets-pieceList/60433.csv
+City,60434,"Space Base and Rocket Launchpad",lego-sets-pieceList/60434.csv
+City,60437,"Jungle Explorer Helicopter at Base Camp",lego-sets-pieceList/60437.csv
+City,60439,"Space Science Lab",lego-sets-pieceList/60439.csv
+City,60440,"Yellow Delivery Truck",lego-sets-pieceList/60440.csv
+City,60357,"Stunt Truck & Ring of Fire Challenge",lego-sets-pieceList/60357.csv
+City,60361,"Ultimate Stunt Riders Challenge",lego-sets-pieceList/60361.csv
+City,60362,"Car Wash",lego-sets-pieceList/60362.csv
+City,60363,"Ice Cream Shop",lego-sets-pieceList/60363.csv
+City,60364,"Street Skate Park",lego-sets-pieceList/60364.csv
+City,60365,"Apartment Building",lego-sets-pieceList/60365.csv
+City,60366,"Ski and Climbing Center",lego-sets-pieceList/60366.csv
+City,60367,"Passenger Airplane",lego-sets-pieceList/60367.csv
+City,60368,"Arctic Explorer Ship",lego-sets-pieceList/60368.csv
+City,60369,"Mobile Police Dog Training",lego-sets-pieceList/60369.csv
+City,60371,"Emergency Vehicles HQ",lego-sets-pieceList/60371.csv
+City,60372,"Police Training Academy",lego-sets-pieceList/60372.csv
+City,60374,"Fire Command Truck",lego-sets-pieceList/60374.csv
+City,60378,"Arctic Explorer Truck and Mobile Lab",lego-sets-pieceList/60378.csv
+City,60379,"Deep-Sea Explorer Submarine",lego-sets-pieceList/60379.csv
+City,60380,"Downtown",lego-sets-pieceList/60380.csv
+City,60386,"Recycling Truck",lego-sets-pieceList/60386.csv
+City,60387,"4x4 Off-Roader Adventures",lego-sets-pieceList/60387.csv
+City,60388,"Gaming Tournament Truck",lego-sets-pieceList/60388.csv
+City,60389,"Custom Car Garage",lego-sets-pieceList/60389.csv
+City,60391,"Construction Trucks and Wrecking Ball Crane",lego-sets-pieceList/60391.csv
+City,60395,"Combo Race Pack",lego-sets-pieceList/60395.csv
+City,60396,"Modified Race Cars",lego-sets-pieceList/60396.csv
+City,60397,"Monster Truck Race",lego-sets-pieceList/60397.csv
+City,60398,"Family House and Electric Car",lego-sets-pieceList/60398.csv
+City,60316,"Police Station",lego-sets-pieceList/60316.csv
+City,60317,"Police Chase at the Bank",lego-sets-pieceList/60317.csv
+City,60320,"Fire Station",lego-sets-pieceList/60320.csv
+City,60321,"Fire Brigade",lego-sets-pieceList/60321.csv
+City,60330,"Hospital",lego-sets-pieceList/60330.csv
+City,60335,"Train Station",lego-sets-pieceList/60335.csv
+City,60336,"Freight Train",lego-sets-pieceList/60336.csv
+City,60337,"Express Passenger Train",lego-sets-pieceList/60337.csv
+City,60339,"Double Loop Stunt Arena",lego-sets-pieceList/60339.csv
+City,60350,"Lunar Research Base",lego-sets-pieceList/60350.csv
+City,60351,"Rocket Launch Center",lego-sets-pieceList/60351.csv
+Star Wars,40917,"The Darksaber",lego-sets-pieceList/40917.csv
+Star Wars,75420,"Luke's Landspeeder",lego-sets-pieceList/75420.csv
+Star Wars,75421,"Darth Vader’s TIE Fighter",lego-sets-pieceList/75421.csv
+Star Wars,75422,"Yoda's Hut and Jedi Training",lego-sets-pieceList/75422.csv
+Star Wars,75423,"Luke's Red Five X-wing",lego-sets-pieceList/75423.csv
+Star Wars,75424,"AT-ST Attack on Endor",lego-sets-pieceList/75424.csv
+Star Wars,75425,"Mos Eisley Cantina",lego-sets-pieceList/75425.csv
+Star Wars,75426,"Millennium Falcon",lego-sets-pieceList/75426.csv
+Star Wars,75427,"Throne Room Duel & A-Wing",lego-sets-pieceList/75427.csv
+Star Wars,75437,"Cobb Vanth's Speeder",lego-sets-pieceList/75437.csv
+Star Wars,75438,"Yoda Bust",lego-sets-pieceList/75438.csv
+Star Wars,75439,"Darth Vader Bust",lego-sets-pieceList/75439.csv
+Star Wars,75440,"AT-AT",lego-sets-pieceList/75440.csv
+Star Wars,75441,"Venator-Class Attack Cruiser",lego-sets-pieceList/75441.csv
+Star Wars,75442,"The Mandalorian's N-1 Starfighter",lego-sets-pieceList/75442.csv
+Star Wars,75444,"AT-RT Attack",lego-sets-pieceList/75444.csv
+Star Wars,75445,"Anzellan Starship",lego-sets-pieceList/75445.csv
+Star Wars,75446,"Grogu (Mandalorian Apprentice)",lego-sets-pieceList/75446.csv
+Star Wars,75447,"The Razor Crest",lego-sets-pieceList/75447.csv
+Star Wars,75451,"Hutt Palace Sentry Droid Showdown",lego-sets-pieceList/75451.csv
+Star Wars,75452,"BB-8 Astromech Droid",lego-sets-pieceList/75452.csv
+Star Wars,75453,"Offworld Sandcrawler and Mudhorn",lego-sets-pieceList/75453.csv
+Star Wars,75454,"Imperial Remnant AT-AT with INT-4",lego-sets-pieceList/75454.csv
+Star Wars,75455,"Boba Fett",lego-sets-pieceList/75455.csv
+Star Wars,75457,"Executor Super Star Destroyer",lego-sets-pieceList/75457.csv
+Star Wars,75458,"Imperial Remnant AT-RT Driver Helmet",lego-sets-pieceList/75458.csv
+Star Wars,75459,"Imperial Lambda-Class Shuttle",lego-sets-pieceList/75459.csv
+Star Wars,75460,"New Republic X-Wing Starfighter",lego-sets-pieceList/75460.csv
+Star Wars,75461,"Up-Scaled Darth Vader Minifigure",lego-sets-pieceList/75461.csv
+Star Wars,40806,"Gingerbread AT-AT Walker",lego-sets-pieceList/40806.csv
+Star Wars,75399,"Rebel U-Wing Starfighter",lego-sets-pieceList/75399.csv
+Star Wars,75401,"Ahsoka's Jedi Interceptor",lego-sets-pieceList/75401.csv
+Star Wars,75402,"ARC-170 Starfighter",lego-sets-pieceList/75402.csv
+Star Wars,75403,"Grogu with Hover Pram",lego-sets-pieceList/75403.csv
+Star Wars,75404,"Acclamator-Class Assault Ship",lego-sets-pieceList/75404.csv
+Star Wars,75405,"Home One Starcruiser",lego-sets-pieceList/75405.csv
+Star Wars,75406,"Kylo Ren's Command Shuttle",lego-sets-pieceList/75406.csv
+Star Wars,75408,"Jango Fett Helmet",lego-sets-pieceList/75408.csv
+Star Wars,75409,"Jango Fett's Firespray-Class Starship",lego-sets-pieceList/75409.csv
+Star Wars,75413,"Republic Juggernaut",lego-sets-pieceList/75413.csv
+Star Wars,75414,"The Force Burner Snowspeeder",lego-sets-pieceList/75414.csv
+Star Wars,75415,"Kylo Ren Helmet",lego-sets-pieceList/75415.csv
+Star Wars,75416,"Chopper (C1-10P) Astromech Droid",lego-sets-pieceList/75416.csv
+Star Wars,75417,"AT-ST Walker",lego-sets-pieceList/75417.csv
+Star Wars,75419,"Death Star",lego-sets-pieceList/75419.csv
+Star Wars,75428,"Battle Droid with STAP",lego-sets-pieceList/75428.csv
+Star Wars,75429,"AT-AT Driver Helmet",lego-sets-pieceList/75429.csv
+Star Wars,75430,"Wicket the Ewok",lego-sets-pieceList/75430.csv
+Star Wars,75431,"327th Star Corps Clone Troopers Battle Pack",lego-sets-pieceList/75431.csv
+Star Wars,75432,"V-19 Torrent Starfighter",lego-sets-pieceList/75432.csv
+Star Wars,75433,"Jango Fett's Starship",lego-sets-pieceList/75433.csv
+Star Wars,75434,"K-2SO",lego-sets-pieceList/75434.csv
+Star Wars,75435,"Battle of Felucia Separatist MTT",lego-sets-pieceList/75435.csv
+Star Wars,40755,"Imperial Dropship vs. Rebel Scout Speeder",lego-sets-pieceList/40755.csv
+Star Wars,75374,"The Onyx Cinder",lego-sets-pieceList/75374.csv
+Star Wars,75375,"Millennium Falcon",lego-sets-pieceList/75375.csv
+Star Wars,75376,"Tantive IV",lego-sets-pieceList/75376.csv
+Star Wars,75377,"Invisible Hand",lego-sets-pieceList/75377.csv
+Star Wars,75378,"BARC Speeder Escape",lego-sets-pieceList/75378.csv
+Star Wars,75379,"R2-D2",lego-sets-pieceList/75379.csv
+Star Wars,75380,"Mos Espa Podrace",lego-sets-pieceList/75380.csv
+Star Wars,75381,"Droideka",lego-sets-pieceList/75381.csv
+Star Wars,75382,"TIE Interceptor",lego-sets-pieceList/75382.csv
+Star Wars,75383,"Darth Maul's Sith Infiltrator",lego-sets-pieceList/75383.csv
+Star Wars,75385,"Ahsoka Tano's Duel on Peridea",lego-sets-pieceList/75385.csv
+Star Wars,75386,"Paz Vizsla and Moff Gideon Battle",lego-sets-pieceList/75386.csv
+Star Wars,75387,"Boarding the Tantive IV",lego-sets-pieceList/75387.csv
+Star Wars,75388,"Jedi Bob's Starfighter",lego-sets-pieceList/75388.csv
+Star Wars,75389,"The Dark Falcon",lego-sets-pieceList/75389.csv
+Star Wars,75392,"Creative Play Droid Builder",lego-sets-pieceList/75392.csv
+Star Wars,75393,"TIE Fighter & X-Wing Mash-up",lego-sets-pieceList/75393.csv
+Star Wars,75394,"Imperial Star Destroyer",lego-sets-pieceList/75394.csv
+Star Wars,75396,"Desert Skiff & Sarlacc Pit",lego-sets-pieceList/75396.csv
+Star Wars,75397,"Jabba's Sail Barge",lego-sets-pieceList/75397.csv
+Star Wars,75398,"C-3PO",lego-sets-pieceList/75398.csv
+Star Wars,75346,"Pirate Snub Fighter",lego-sets-pieceList/75346.csv
+Star Wars,75347,"TIE Bomber",lego-sets-pieceList/75347.csv
+Star Wars,75348,"Mandalorian Fang Fighter vs. TIE Interceptor",lego-sets-pieceList/75348.csv
+Star Wars,75349,"Captain Rex Helmet",lego-sets-pieceList/75349.csv
+Star Wars,75350,"Clone Commander Cody Helmet",lego-sets-pieceList/75350.csv
+Star Wars,75351,"Princess Leia (Boushh) Helmet",lego-sets-pieceList/75351.csv
+Star Wars,75352,"Emperor's Throne Room Diorama",lego-sets-pieceList/75352.csv
+Star Wars,75353,"Endor Speeder Chase Diorama",lego-sets-pieceList/75353.csv
+Star Wars,75354,"Coruscant Guard Gunship",lego-sets-pieceList/75354.csv
+Star Wars,75355,"X-Wing Starfighter",lego-sets-pieceList/75355.csv
+Star Wars,75356,"Executor Super Star Destroyer",lego-sets-pieceList/75356.csv
+Star Wars,75357,"Ghost & Phantom II",lego-sets-pieceList/75357.csv
+Star Wars,75361,"Spider Tank",lego-sets-pieceList/75361.csv
+Star Wars,75362,"Ahsoka Tano's T-6 Jedi Shuttle",lego-sets-pieceList/75362.csv
+Star Wars,75364,"New Republic E-Wing vs. Shin Hati’s Starfighter",lego-sets-pieceList/75364.csv
+Star Wars,75365,"Yavin 4 Rebel Base",lego-sets-pieceList/75365.csv
+Star Wars,75367,"Venator-Class Republic Attack Cruiser",lego-sets-pieceList/75367.csv
+Star Wars,75371,"Chewbacca",lego-sets-pieceList/75371.csv
+Star Wars,75323,"The Justifier",lego-sets-pieceList/75323.csv
+Star Wars,75330,"Dagobah Jedi Training Diorama",lego-sets-pieceList/75330.csv
+Star Wars,75331,"The Razor Crest",lego-sets-pieceList/75331.csv
+Star Wars,75335,"BD-1",lego-sets-pieceList/75335.csv
+Star Wars,75336,"Inquisitor Transport Scythe",lego-sets-pieceList/75336.csv
+Star Wars,75337,"AT-TE Walker",lego-sets-pieceList/75337.csv
+Star Wars,75341,"Luke Skywalker's Landspeeder",lego-sets-pieceList/75341.csv
+Technic,42221,"NASA Artemis Space Launch System Rocket",lego-sets-pieceList/42221.csv
+Technic,42222,"Bugatti Chiron Pur Sport Hypercar",lego-sets-pieceList/42222.csv
+Technic,42223,"1966 Ford GT40 MKII Race Car",lego-sets-pieceList/42223.csv
+Technic,42224,"Porsche 911 GT3 R REXY AO Racing Car",lego-sets-pieceList/42224.csv
+Technic,42226,"BMW M4 GT3 EVO Race Car",lego-sets-pieceList/42226.csv
+Technic,42227,"Jeep Wrangler Rubicon SUV",lego-sets-pieceList/42227.csv
+Technic,42228,"McLaren MCL39 F1 Car",lego-sets-pieceList/42228.csv
+Technic,42229,"Fast and Furious Mitsubishi Eclipse Car",lego-sets-pieceList/42229.csv
+Technic,42231,"Fast and Furious Dodge Charger R/T Car",lego-sets-pieceList/42231.csv
+Technic,42232,"Koenigsegg Sadair's Spear Megacar",lego-sets-pieceList/42232.csv
+Technic,42234,"Dodge Viper GTS-R Sports Car",lego-sets-pieceList/42234.csv
+Technic,42235,"Ferrari 488 PISTA Car",lego-sets-pieceList/42235.csv
+Technic,42236,"Custom Garage Ford Mustang GT Car",lego-sets-pieceList/42236.csv
+Technic,42238,"Ducati Desmo450 MX Factory Motorcycle",lego-sets-pieceList/42238.csv
+Technic,42239,"Batmobile Tumbler",lego-sets-pieceList/42239.csv
+Technic,42240,"Aston Martin Aramco AMR25 F1 Car",lego-sets-pieceList/42240.csv
+Technic,42241,"Green Bugatti Chiron Pur Sport Hypercar",lego-sets-pieceList/42241.csv
+Technic,42242,"Mercedes-Benz Unimog U 5023 with Crane",lego-sets-pieceList/42242.csv
+Technic,42201,"Deep-Sea Research Submarine",lego-sets-pieceList/42201.csv
+Technic,42202,"Ducati Panigale V4 S Motorcycle",lego-sets-pieceList/42202.csv
+Technic,42203,"Tipping Dump Truck",lego-sets-pieceList/42203.csv
+Technic,42204,"Fast and Furious Toyota Supra MK4",lego-sets-pieceList/42204.csv
+Technic,42205,"Chevrolet Corvette Stingray",lego-sets-pieceList/42205.csv
+Technic,42206,"Oracle Red Bull Racing RB20 F1 Car",lego-sets-pieceList/42206.csv
+Technic,42207,"Ferrari SF-24 F1 Car",lego-sets-pieceList/42207.csv
+Technic,42208,"Aston Martin Valkyrie",lego-sets-pieceList/42208.csv
+Technic,42209,"Volvo L120 Electric Wheel Loader",lego-sets-pieceList/42209.csv
+Technic,42210,"2 Fast 2 Furious Nissan Skyline GT-R (R34) Car",lego-sets-pieceList/42210.csv
+Technic,42211,"Lunar Outpost Moon Rover Space Vehicle",lego-sets-pieceList/42211.csv
+Technic,42212,"Ferrari FXX K",lego-sets-pieceList/42212.csv
+Technic,42213,"Ford Bronco SUV",lego-sets-pieceList/42213.csv
+Technic,42214,"Lamborghini Revuelto Super Sports Car",lego-sets-pieceList/42214.csv
+Technic,42215,"Volvo EC500 Hybrid Excavator",lego-sets-pieceList/42215.csv
+Technic,42217,"Chevrolet Corvette Stingray Blue",lego-sets-pieceList/42217.csv
+Technic,42167,"Mack LR Electric Garbage Truck",lego-sets-pieceList/42167.csv
+Technic,42168,"John Deere 9700 Forage Harvester",lego-sets-pieceList/42168.csv
+Technic,42170,"Kawasaki Ninja H2 Motorcycle",lego-sets-pieceList/42170.csv
+Technic,42171,"Mercedes-AMG F1 W14 E Performance",lego-sets-pieceList/42171.csv
+Technic,42172,"McLaren P1",lego-sets-pieceList/42172.csv
+Technic,42173,"Koenigsegg Jesko Absolut Grey Hypercar",lego-sets-pieceList/42173.csv
+Technic,42174,"Emirates Team New Zealand AC75 Yacht",lego-sets-pieceList/42174.csv
+Technic,42175,"Volvo FMX Truck & EC230 Electric Excavator",lego-sets-pieceList/42175.csv
+Technic,42176,"Porsche GT4 e-Performance",lego-sets-pieceList/42176.csv
+Technic,42177,"Mercedes-Benz G 500 PROFESSIONAL Line",lego-sets-pieceList/42177.csv
+Technic,42178,"Surface Space Loader",lego-sets-pieceList/42178.csv
+Technic,42179,"Planet Earth and Moon in Orbit",lego-sets-pieceList/42179.csv
+Technic,42180,"Mars Crew Exploration Rover",lego-sets-pieceList/42180.csv
+Technic,42181,"VTOL Heavy Cargo Spaceship LT81",lego-sets-pieceList/42181.csv
+Technic,42182,"NASA Apollo Lunar Roving Vehicle - LRV",lego-sets-pieceList/42182.csv
+Technic,42184,"Koenigsegg Jesko Absolut White Hypercar",lego-sets-pieceList/42184.csv
+Technic,42196,"Lamborghini Huracán Tecnica Orange",lego-sets-pieceList/42196.csv
+Technic,42146,"Liebherr Crawler Crane LR 13000",lego-sets-pieceList/42146.csv
+Technic,42151,"Bugatti Bolide",lego-sets-pieceList/42151.csv
+Technic,42152,"Firefighter Aircraft",lego-sets-pieceList/42152.csv
+Technic,42153,"NASCAR Next Gen Chevrolet Camaro ZL1",lego-sets-pieceList/42153.csv
+Technic,42154,"2022 Ford GT",lego-sets-pieceList/42154.csv
+Technic,42155,"The Batman - Batcycle",lego-sets-pieceList/42155.csv
+Technic,42156,"Peugeot 9X8 Le Mans Hybrid Hypercar",lego-sets-pieceList/42156.csv
+Technic,42157,"John Deere 948L-II Skidder",lego-sets-pieceList/42157.csv
+Technic,42158,"NASA Mars Rover Perseverance",lego-sets-pieceList/42158.csv
+Technic,42159,"Yamaha MT-10 SP",lego-sets-pieceList/42159.csv
+Technic,42160,"Audi RS Q e-tron",lego-sets-pieceList/42160.csv
+Technic,42161,"Lamborghini Huracán Tecnica",lego-sets-pieceList/42161.csv
+Technic,42162,"Bugatti Bolide Agile Blue",lego-sets-pieceList/42162.csv
+Technic,42130,"BMW Motorrad M 1000 RR",lego-sets-pieceList/42130.csv
+Technic,42136,"John Deere 9620R 4WD Tractor",lego-sets-pieceList/42136.csv
+Technic,42138,"Ford Mustang Shelby GT500",lego-sets-pieceList/42138.csv
+Technic,42139,"All-Terrain Vehicle",lego-sets-pieceList/42139.csv
+Technic,42140,"App-Controlled Transformation Vehicle",lego-sets-pieceList/42140.csv
+Technic,42141,"McLaren Formula 1 Team 2022 (First Edition)",lego-sets-pieceList/42141.csv
+Technic,42143,"Ferrari Daytona SP3",lego-sets-pieceList/42143.csv
+Technic,42144,"Material Handler",lego-sets-pieceList/42144.csv
+Technic,42145,"Airbus H175 Rescue Helicopter",lego-sets-pieceList/42145.csv
+Technic,42120,"Rescue Hovercraft",lego-sets-pieceList/42120.csv
+Technic,42121,"Heavy-Duty Excavator",lego-sets-pieceList/42121.csv
+Technic,42122,"Jeep Wrangler",lego-sets-pieceList/42122.csv
+Technic,42123,"McLaren Senna GTR",lego-sets-pieceList/42123.csv
+Technic,42125,"Ferrari 488 GTE ""AF Corse #51""",lego-sets-pieceList/42125.csv
+Technic,42126,"Ford F-150 Raptor",lego-sets-pieceList/42126.csv
+Technic,42127,"The Batman - Batmobile",lego-sets-pieceList/42127.csv
+Technic,42128,"Heavy Duty Tow Truck",lego-sets-pieceList/42128.csv
+Technic,42129,"4x4 Mercedes-Benz Zetros Trial Truck",lego-sets-pieceList/42129.csv
+Technic,42131,"Cat D11 Bulldozer",lego-sets-pieceList/42131.csv
+Technic,42106,"Stunt Show Truck & Bike",lego-sets-pieceList/42106.csv
+Technic,42107,"Ducati Panigale V4 R",lego-sets-pieceList/42107.csv
+Technic,42108,"Mobile Crane",lego-sets-pieceList/42108.csv
+Technic,42111,"Dom's Dodge Charger",lego-sets-pieceList/42111.csv
+Technic,42112,"Cement Mixer",lego-sets-pieceList/42112.csv
+Technic,42113,"Bell Boeing V-22 Osprey",lego-sets-pieceList/42113.csv
+Technic,42114,"6x6 Volvo Articulated Hauler",lego-sets-pieceList/42114.csv
+Technic,42115,"Lamborghini Sián FKP 37",lego-sets-pieceList/42115.csv
+Technic,42093,"Chevrolet Corvette ZR1",lego-sets-pieceList/42093.csv
+Technic,42094,"Tracked Loader",lego-sets-pieceList/42094.csv
+Technic,42096,"Porsche 911 RSR",lego-sets-pieceList/42096.csv
+Technic,42097,"Compact Crawler Crane",lego-sets-pieceList/42097.csv
+Technic,42098,"Car Transporter",lego-sets-pieceList/42098.csv
+Technic,42099,"4x4 X-treme Off-Roader",lego-sets-pieceList/42099.csv
+Technic,42100,"Liebherr R 9800 Excavator",lego-sets-pieceList/42100.csv
+Technic,42110,"Land Rover Defender",lego-sets-pieceList/42110.csv
+Technic,42082,"Rough Terrain Crane",lego-sets-pieceList/42082.csv

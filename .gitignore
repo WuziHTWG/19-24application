@@ -18,6 +18,9 @@ project/project/metals.sbt
 # scalafmt.conf
 .scalafmt.conf
 
+#Output Data
+data/lego-sets.json
+
 # IDEs and editors
 .idea/
 .vscode/*
@@ -42,6 +45,8 @@ hs_err_pid*
 
 # Operating system files
 .DS_Store
+data/.DS_Store
+work/
 Thumbs.db
 .fuse_hidden*
 .directory

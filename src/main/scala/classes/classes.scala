@@ -5,7 +5,7 @@ import upickle.default.ReadWriter
 
 case class LegoPiece(
     partNumber: Int,
-    price: Double,
+    price: Option[Double],
     color: String
 ) derives ReadWriter
 
