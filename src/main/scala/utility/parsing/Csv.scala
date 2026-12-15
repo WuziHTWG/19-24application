@@ -10,14 +10,17 @@ import scala.util.{Failure, Success, Try}
 
 object Csv:
     def read(setsFile: os.Path): Try[List[Category]] =
+        // checking whether file is existent or not
         if !os.exists(setsFile) then return Failure(new Exception.InputFileNotFound(setsFile))
 
         Try {
-            // try reading the sets /data/lego-sets.csv
-            val setLines = os.read.lines(setsFile)
             val expectedHeaderForSet = "setCategory,setNumber,setName,setPiecesFile"
+            // try reading the sets /data/lego-sets.csv
+            val setLines = Try(os.read.lines(setsFile)).recover { case e =>
+                throw new Exception.CsvReadFailed(setsFile, e.getMessage)
+            }.get
 
-            if setLines.head.trim.isEmpty then throw new Exception.EmptyCsvFile()
+            if setLines.head.trim.isEmpty then throw new Exception.EmptyCsvFile(setsFile.last)
             if setLines.head.trim != expectedHeaderForSet then
                 throw new Exception.InvalidCsvHeader(setLines.head.trim, expectedHeaderForSet)
 
@@ -38,14 +41,17 @@ object Csv:
                         if !setNumbers.add(number) then
                             throw new Exception.InvalidCsvRow(setLine, s"duplicate set number $number")
 
-                        // try reading the pieces /data/lego-sets-pieceList/setNumber.csv
+                        // checking whether file is existent or not
                         val pieceFile = setsFile / os.up / os.RelPath(setPiecesFile)
                         if !os.exists(pieceFile) then throw new Exception.InputFileNotFound(pieceFile)
 
-                        val pieceLines = os.read.lines(pieceFile)
                         val expectedHeaderForPiece = "partNumber,price,color,count"
+                        // try reading the pieces /data/lego-sets-pieceList/setNumber.csv
+                        val pieceLines = Try(os.read.lines(pieceFile)).recover { case e =>
+                            throw new Exception.CsvReadFailed(pieceFile, e.getMessage)
+                        }.get
 
-                        if pieceLines.isEmpty then throw new Exception.EmptyCsvFile()
+                        if pieceLines.isEmpty then throw new Exception.EmptyCsvFile(pieceFile.last)
                         if pieceLines.head.trim != expectedHeaderForPiece then
                             throw new Exception.InvalidCsvHeader(
                                 pieceLines.head.trim,
