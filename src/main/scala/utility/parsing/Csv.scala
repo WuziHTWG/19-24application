@@ -15,10 +15,11 @@ object Csv:
         Try {
             // try reading the sets /data/lego-sets.csv
             val setLines = os.read.lines(setsFile)
-            val expectedHeader = "setCategory,setNumber,setName,setPiecesFile"
+            val expectedHeaderForSet = "setCategory,setNumber,setName,setPiecesFile"
 
             if setLines.head.trim.isEmpty then throw new Exception.EmptyCsvFile()
-            if setLines.head.trim != expectedHeader then throw new Exception.InvalidCsvHeader(setLines.head.trim, expectedHeader)
+            if setLines.head.trim != expectedHeaderForSet then
+                throw new Exception.InvalidCsvHeader(setLines.head.trim, expectedHeaderForSet)
 
             val categories = mutable.LinkedHashMap.empty[String, mutable.ListBuffer[LegoSet]]
             val setNumbers = mutable.Set.empty[Int]
@@ -42,11 +43,13 @@ object Csv:
                         if !os.exists(pieceFile) then throw new Exception.InputFileNotFound(pieceFile)
 
                         val pieceLines = os.read.lines(pieceFile)
+                        val expectedHeaderForPiece = "partNumber,price,color,count"
+
                         if pieceLines.isEmpty then throw new Exception.EmptyCsvFile()
-                        if pieceLines.head.trim != "partNumber,price,color,count" then
+                        if pieceLines.head.trim != expectedHeaderForPiece then
                             throw new Exception.InvalidCsvHeader(
                                 pieceLines.head.trim,
-                                "partNumber,price,color,count"
+                                expectedHeaderForPiece
                             )
 
                         val pieces = rows(pieceLines).map { case (lineNumber, fields) =>
@@ -59,26 +62,18 @@ object Csv:
                                             partNumberText
                                         )
                                     )
-                                    val price =
-                                        if priceText.isEmpty then None
-                                        else
-                                            Some(
-                                                priceText.toDoubleOption.getOrElse(
-                                                    throw new Exception.InvalidNumber(
-                                                        lineNumber,
-                                                        "price",
-                                                        priceText
-                                                    )
-                                                )
-                                            )
+                                    val price = Option.when(priceText.nonEmpty) {
+                                        priceText.toDoubleOption.getOrElse(
+                                            throw new Exception.InvalidNumber(lineNumber, "price", priceText)
+                                        )
+                                    }
+                                    if color.isEmpty then throw new Exception.InvalidCsvRow(lineNumber, "color is required")
                                     val count = countText.toIntOption.getOrElse(
                                         throw new Exception.InvalidNumber(lineNumber, "count", countText)
-                                    )
-                                    if color.isEmpty || count <= 0 then
-                                        throw new Exception.InvalidCsvRow(
-                                            lineNumber,
-                                            "color is required and count must be greater than zero"
-                                        )
+                                    ) match
+                                        case n if n > 0 => n
+                                        case _          =>
+                                            throw new Exception.InvalidCsvRow(lineNumber, "count must be greater than zero")
                                     LegoPieceCount(LegoPiece(partNumber, price, color), count)
                                 case fields =>
                                     throw new Exception.InvalidCsvRow(
