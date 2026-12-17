@@ -6,11 +6,11 @@ import utility.*, parsing.*, sql.SqlRepository
 import utility.Utility.round
 
 object DB:
-    val db = new SqlRepository("jdbc:sqlite:data/lego.db") // !!DO NOT TOUCH!!
+    val db = new SqlRepository("jbdc:sqlite:data/lego.db")
 
 @main def main: Unit =
-    import DB.*
-    // val db = new SqlRepository("jdbc:sqlite:data/lego.db") // !!DO NOT TOUCH!!
+
+    val db = new SqlRepository("jdbc:sqlite:data/lego.db") // !!DO NOT TOUCH!!
     val setsInput = os.pwd / "data" / "lego-sets.csv"
     val output = os.pwd / "data" / "lego-sets.json"
 
@@ -30,6 +30,7 @@ object DB:
     // println(db.sets.map(f => round(f.pieces.map(p => (p.count * p.piece.price.get)).sum)))
     // println(db.getPieceOfSet(75447))
     println(db.getPriceOfSet(75447))
+
     /*Exception.tryTo {
         /*  sorting methods can be used here, default: "db.sets.map { set => ... }"
             sortName(SortDirection.Alphabet/Reverse)
@@ -51,4 +52,5 @@ object DB:
                 s"(name: \"${setName.padTo(nameWidth, ' ')}\", pieces: ${" " * (countWidth - count.length)}$count, price: $formattedPrice€)"
             }
             .foreach(println)
-    }*/
+    }
+     */

@@ -48,6 +48,8 @@ object Exception:
 
     class CsvReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
+    class CsvWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
+
     // CSV structure and data
     class InvalidCsvHeader(fetched: String, expected: String) extends IllegalArgumentException(s"'$fetched' -> expected: '$expected'")
 
@@ -65,6 +67,8 @@ object Exception:
     class EmptyJsonFile(file: String) extends IllegalArgumentException(s"No content was found in $file")
 
     class JsonWriteFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
+
+    class JsonReadFailed(path: os.Path, reason: String) extends RuntimeException(s"($path): $reason")
 
     // SQL exceptions
     class SetNotFound(setNumber: Int)

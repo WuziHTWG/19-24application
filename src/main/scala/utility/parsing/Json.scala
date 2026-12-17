@@ -19,5 +19,8 @@ object Json:
 
     def read(file: os.Path): Try[List[Category]] =
         Try(upickle.default.read[List[Category]](os.read(file)))
+            .recoverWith { case readError =>
+                Failure(new Exception.JsonReadFailed(file, readError.getMessage))
+            }
 
     def sort(): List[Category] = ??? // sort Json-file for some reason
