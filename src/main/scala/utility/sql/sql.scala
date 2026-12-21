@@ -75,8 +75,15 @@ class SqlRepository(url: String) extends dataRepository:
 
     def addSet(set: LegoSet, categoryId: Int): Unit =
         client.transaction { db =>
-            db.run(LegoSetRow.insert.columns(_.number := set.number, _.name := set.name, _.categoryId := categoryId))
+            db.run(
+                LegoSetRow.insert.columns(
+                    _.number := set.number,
+                    _.name := set.name,
+                    _.categoryId := categoryId
+                )
+            )
         }
+        setPieceRepository.addSetPieces(set)
 
     override def piecesPerSet: Map[String, Int] = client.transaction { db =>
         db.run(

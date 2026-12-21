@@ -17,8 +17,10 @@ object Html extends cask.Routes:
 
     @cask.get("/")
     def index() = html(html.RawHTML.overview(db.categories.flatMap(f => f.sets.map(c => (c, f.category)))))
+
     @cask.get("/sets/new")
     def newSet() = html(html.RawHTML.setForm(db.categories))
+
     @cask.postForm("/courses")
     def createSet(setName: String, setNumber: Int, category: String, file: cask.FormFile) =
         val path = os.Path(file.filePath.get)
@@ -27,10 +29,12 @@ object Html extends cask.Routes:
         val set = LegoSet(setNumber, html.escapeHtml(setName), html.pieceCounts(file))
         db.addSet(set, catId.get)
         cask.Redirect(s"/sets/${set.number}")
+
     @cask.get("/sets/:number")
-    def getSet(number: Int) = html.sets.get(number) match
-        case Some((set, _)) => html(html.setDetailed(set))
-        case None           => html(html.RawHTML.page("Not found", s"No LEGO set with number $number"), 404)
+    def getSet(number: Int) =
+        db.sets.find(_.number == number) match
+            case Some(set) => html(html.setDetailed(set))
+            case None      => html(html.RawHTML.page("Not found", s"No LEGO set with number $number"), 404)
     @cask.get("/categories")
     def categories() = html(html.categoriesDetailed)
 

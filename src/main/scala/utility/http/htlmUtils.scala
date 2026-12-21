@@ -162,7 +162,7 @@ private[html] final class HtmlUtils:
                     }
                     .toList
             else throw new IllegalArgumentException("Nur JSON- und CSV-Dateien werden unterstützt")
-        }.getOrElse(List())
+        }.get
     private def ensurePiecesExist(
         pieceCounts: List[LegoPieceCount]
     ): List[LegoPieceCount] =
