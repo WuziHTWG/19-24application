@@ -17,12 +17,15 @@ private[html] final class HtmlUtils:
         def page(title: String, body: String): String =
             s"""<!doctype html>
             |<html lang="en">
-            |<head><meta charset="utf-8"><title>$title</title></head>
+            |<head><meta charset="utf-8">
+            |<meta name="viewport" content="width=device-width, initial-scale=1"><title>$title</title>
+            |<link rel="stylesheet" href="/static/style.css"></head>
             |<body>
             |<header><h1>Lego-Inventar</h1>
             | <nav><a href="/">Sets</a> | <a href="/sets/new">New Set</a> | <a href="/categories"> Categories </a></nav>
             |</header>
             |<main>$body</main>
+            |<footer></footer>
             |</body>
             |</html>""".stripMargin
         def test(msg: String): String =
@@ -45,17 +48,38 @@ private[html] final class HtmlUtils:
                 |    </form>
                     """.stripMargin
             )
-        def setRow(set: LegoSet, category: String): String =
-            s"""<tr><td><a href="/sets/${set.number}">${set.number}</a></td><td><a href="/sets/${set.number}">${set.name}</a></td>
-            |<td>$category</td><td>${set.pieces.map(f => f.count).sum}</td></tr>""".stripMargin
+        def setRow(set: LegoSet, category: String, isLargest: Boolean): String =
+            val totalPieces = set.pieces.map(_.count).sum
+            val highlightClass = if isLargest then " class=\"most-pieces\"" else ""
+
+            s"""<tr$highlightClass>
+            |<td><a href="/sets/${set.number}">${set.number}</a></td>
+            |<td><a href="/sets/${set.number}">${set.name}</a></td>
+            |<td><a href="/sets/${set.number}">$category</a></td>
+            |<td><a href="/sets/${set.number}">$totalPieces</a></td>
+            |</tr>""".stripMargin
         def overview(rows: List[(LegoSet, String)]): String =
+            val maxPieces = rows
+                .map { case (set, _) =>
+                    set.pieces.map(_.count).sum
+                }
+                .maxOption
+                .getOrElse(0)
+
+            val tableRows = rows
+                .map { case (set, category) =>
+                    val totalPieces = set.pieces.map(_.count).sum
+                    setRow(set, category, totalPieces == maxPieces)
+                }
+                .mkString("\n")
+
             page(
                 "Categories",
                 s"""<h2>Categories</h2>
-            |<table>
-            | <thead><tr><th>Set Number</th><th>Set Name</th><th>Category</th><th>Pieces</th></tr></thead>
-            | <tbody>${rows.map(setRow).mkString("\n")}</tbody>
-            |</table>""".stripMargin
+                |<table class="main-table">
+                | <thead><tr><th>Set Number</th><th>Set Name</th><th>Category</th><th>Pieces</th></tr></thead>
+                | <tbody>$tableRows</tbody>
+                |</table>""".stripMargin
             )
 
     object Svg:
@@ -74,23 +98,47 @@ private[html] final class HtmlUtils:
             |</svg>""".stripMargin
 
     def setDetailed(set: LegoSet): String =
-        val pieces = set.pieces
-            .map(f =>
-                s"<tr><td>${f.count}</td><td>${f.piece.partNumber}</td><td>${f.piece.price.get}</td><td>${round(f.piece.price.get * f.count)}</td></tr>"
-            )
-            .mkString("\n")
+        def pieceRow(piece: LegoPieceCount): String =
+            s"<tr><td>${piece.count}</td><td>${piece.piece.partNumber}</td><td>${piece.piece.price.get}</td><td>${round(piece.piece.price.get * piece.count)}</td></tr>"
+        def pieceTable(rows: String): String =
+            s"""<table><thead><tr><th>Count</th><th>Partnumber</th><th>Price per Piece</th><th>Total Price</th></tr></thead>
+               |<tbody>$rows</tbody></table>""".stripMargin
+
+        val pieces = set.pieces.map(pieceRow).mkString("\n")
         val total = round(set.pieces.map(f => f.count * f.piece.price.get).sum)
-        val allSets = db.sets
+        val totalPieceCount = set.pieces.map(_.count).sum
+        val canSplitTable = set.pieces.size >= 3
+        val splitTables =
+            if canSplitTable then
+                (0 until 3)
+                    .map { index =>
+                        val start = set.pieces.size * index / 3
+                        val end = set.pieces.size * (index + 1) / 3
+                        s"""<div class="piece-table-column">${pieceTable(
+                                set.pieces.slice(start, end).map(pieceRow).mkString("\n")
+                            )}</div>"""
+                    }
+                    .mkString("\n")
+            else ""
         RawHTML.page(
             s"Detailed View: $set.name",
-            s"""<article>
+            s"""<article class="set-detail">
                 |<h2>Detailed View: ${set.name}</h2>
-                |<section><h3>Pieces</h3>
-                |<table><thead><tr><th>Count</th><th>Partnumber</th><th>Price per Piece</th><th>Total Price</th></tr></thead>
-                |<tbody>$pieces
-                |<tr></tr>
-                |<tr><td></td><td></td><td><strong>Total:</strong></td><td>${total}</td></tr>
-                |</tbody></table></section>
+                |<div class="set-detail-grid">
+                |<section class="detail-stat"><h3>Set number</h3><p>${set.number}</p></section>
+                |<section class="detail-stat"><h3>Piece types</h3><p>${set.pieces.size}</p></section>
+                |<section class="detail-stat"><h3>Total pieces</h3><p>$totalPieceCount</p></section>
+                |<section class="set-pieces${if canSplitTable then " split-on-wide" else ""}"><h3>Pieces</h3>
+                |<div class="piece-table-standard">${pieceTable(
+                  s"$pieces<tr></tr><tr><td></td><td></td><td><strong>Total:</strong></td><td>${total}</td></tr>"
+              )}</div>
+                |${
+                  if canSplitTable then s"""<div class="piece-table-columns">$splitTables</div>
+                    |<p class="piece-total"><strong>Total:</strong> $total</p>""".stripMargin
+                  else ""
+              }
+                |</section>
+                |</div>
                 |</article>""".stripMargin
         )
         /*RawHTML.page(

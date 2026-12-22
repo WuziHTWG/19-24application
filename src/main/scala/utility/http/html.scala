@@ -18,6 +18,9 @@ object Html extends cask.Routes:
     @cask.get("/")
     def index() = html(html.RawHTML.overview(db.categories.flatMap(f => f.sets.map(c => (c, f.category)))))
 
+    @cask.staticFiles("/static")
+    def staticFiles() = "src/main/scala/utility/static"
+
     @cask.get("/sets/new")
     def newSet() = html(html.RawHTML.setForm(db.categories))
 
