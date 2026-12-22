@@ -28,8 +28,7 @@ private[html] final class HtmlUtils:
             |<footer></footer>
             |</body>
             |</html>""".stripMargin
-        def test(msg: String): String =
-            page(msg, msg)
+
         def setForm(categories: List[Category]): String =
             val options = categories.map(p => s"""<option value="${p.category}">${p.category}</option>""").mkString
             page(
