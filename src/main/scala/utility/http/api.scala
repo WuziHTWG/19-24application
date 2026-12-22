@@ -77,12 +77,14 @@ object Api extends cask.Routes:
                             error("Set number, name, piece numbers, colors, counts, or prices are invalid", 400)
                         case Right(set) =>
                             sets(number) = (set, targetCategory)
+                            db.addSet(set, db.categoryId(targetCategory).get)
                             json(set)
 
-    /*
-    @cask.delete("/api/sets/:number")
+    /*@cask.delete("/api/sets/:number")
     def deleteSet(number: Int) = sets.remove(number) match
-        case Some((set, _)) => json(ujson.Obj("deleted" -> set.number))
-        case None           => error(s"No LEGO set with number $number", 404)
+        case Some((set, _)) =>
+            db.removeSet(number)
+            json(ujson.Obj("deleted" -> set.number))
+        case None => error(s"No LEGO set with number $number", 404)
      */
     initialize()

@@ -112,6 +112,9 @@ class SqlRepository(url: String) extends dataRepository:
     def getPriceOfSet(setNumber: Int): Double =
         sqlUtils.getPriceOfSet(setNumber)
 
+    def removeSet(setNumber: Int): Unit =
+        sqlUtils.removeSet(setNumber)
+
     // Importer Funktion
 
     def categoriesImp(categories: List[Category]): Unit =
