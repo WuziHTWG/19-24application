@@ -54,6 +54,16 @@ private[sql] final class SqlUtils(client: DbClient):
             }
             setPieces
         }
+    def removeSet(setNumber: Int): Unit =
+        client.transaction { db =>
+            val set = db
+                .run(LegoSetRow.select.filter(_.number === setNumber))
+                .headOption
+                .getOrElse(throw new Exception.SetNotFound(setNumber))
+
+            db.run(LegoPieceCountRow.delete(_.setId === set.id))
+            db.run(LegoSetRow.delete(_.id === set.id))
+        }
     def getPriceOfSet(setNumber: Int): Double =
         client.transaction { db =>
             val piece = db.run(

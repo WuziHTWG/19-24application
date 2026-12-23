@@ -1,0 +1,211 @@
+body {
+    margin: 0%;
+}
+a {
+    text-decoration: none;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background-color: lightcoral;
+}
+main {
+    padding-left: 3%;
+    padding-right: 3%;
+}
+
+header h1 {
+    align-items: left;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 0.75rem;
+    max-width: 32rem;
+}
+
+td {
+    position: relative;
+    text-align: center;
+}
+th {
+    text-align: center;
+}
+
+td a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+td a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.main-table {
+    border: 1px solid currentColor;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.main-table th,
+.main-table td {
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    padding: 0.5rem;
+    text-align: right; 
+}
+
+.main-table tr > :last-child {
+    border-right: 0;
+}
+
+.main-table tbody tr:last-child > td {
+    border-bottom: 0;
+}
+
+.main-table tr.most-pieces {
+    background-color: gold;
+    font-weight: bold;
+}
+
+.set-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.detail-stat {
+    padding: 1rem;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+}
+
+.detail-stat h3,
+.detail-stat p {
+    margin: 0;
+}
+
+.detail-stat p {
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.set-pieces {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.set-pieces table {
+    width: 100%;
+    border: 1px solid currentColor;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.set-pieces th,
+.set-pieces td {
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+}
+
+.set-pieces tr > :last-child {
+    border-right: 0;
+}
+
+.set-pieces tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.piece-table-columns,
+.piece-total {
+    display: none;
+}
+
+@media (min-width: 48rem) {
+    .set-detail-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .set-pieces {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .set-pieces.split-on-wide .piece-table-standard {
+        display: none;
+    }
+
+    .set-pieces.split-on-wide .piece-table-columns {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .piece-table-column {
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    .piece-table-column table {
+        table-layout: fixed;
+        border-width: 0.5px;
+    }
+
+    .piece-table-column th,
+    .piece-table-column td {
+        padding: 0.25rem;
+        overflow-wrap: anywhere;
+    }
+
+    .set-pieces.split-on-wide .piece-total {
+        display: block;
+        text-align: right;
+    }
+}
+
+@media (prefers-color-scheme: dark){
+    body {
+        background-color: rgb(46, 45, 45);
+        color: white;
+        }
+    a {
+        color: white;
+    }
+    tr {
+        border-width: 10px;
+        border-color: white;
+    }
+    tbody tr:nth-child(even) {
+        background-color: #1e293b;
+    }
+}
+@media (prefers-color-scheme: light){
+    body {
+        background-color: rgb(255, 255, 255);
+        color: black;
+        }
+    a {
+        color: black;
+    }
+    tr {
+        border-width: 10px;
+        border-color: black;
+    }
+    tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+}
