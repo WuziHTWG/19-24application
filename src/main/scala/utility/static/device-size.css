@@ -1,0 +1,42 @@
+@media (min-width: 48rem) {
+    .set-detail-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .set-pieces {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .set-pieces.split-on-wide .piece-table-standard {
+        display: none;
+    }
+
+    .set-pieces.split-on-wide .piece-table-columns {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .piece-table-column {
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    .piece-table-column table {
+        table-layout: fixed;
+        border-width: 0.5px;
+    }
+
+    .piece-table-column th,
+    .piece-table-column td {
+        padding: 0.25rem;
+        overflow-wrap: anywhere;
+    }
+
+    .set-pieces.split-on-wide .piece-total {
+        display: block;
+        text-align: right;
+    }
+}
