@@ -1,11 +1,13 @@
 package utility.http.html
+
 import classes.*
-import scala.util.Try
 import scala.collection.mutable
 import main.DB.*
 import upickle.default.*
 import utility.Exception.*
 import utility.Utility.round
+import scalatags.Text.all.*
+import scalatags.Text.Frag
 
 private[html] final class HtmlUtils:
 
@@ -14,159 +16,153 @@ private[html] final class HtmlUtils:
     )
 
     object RawHTML:
-        def page(title: String, body: String): String =
-            s"""<!doctype html>
-            |<html lang="en">
-            |<head><meta charset="utf-8">
-            |<meta name="viewport" content="width=device-width, initial-scale=1"><title>$title</title>
-            |<link rel="stylesheet" href="/static/style.css"></head>
-            |<body>
-            |<header><h1>Lego-Inventar</h1>
-            | <nav><a href="/">Sets</a> | <a href="/sets/new">New Set</a> | <a href="/categories"> Categories </a></nav>
-            |</header>
-            |<main>$body</main>
-            |<footer></footer>
-            |</body>
-            |</html>""".stripMargin
+        def page(title: String, body: Seq[Frag]): String =
+            "<!doctype html>" + html(lang := "en")(
+                head(
+                    meta(attr("charset") := "utf-8"),
+                    meta(name := "viewport", attr("content") := "width=device-width, initial-scale=1"),
+                    tag("title")(title),
+                    link(rel := "stylesheet", href := "/static/style.css")
+                ),
+                scalatags.Text.all.body(
+                    header(
+                        h1("Lego-Inventar"),
+                        tag("nav")(
+                            a(href := "/")("Sets"), " | ",
+                            a(href := "/sets/new")("New Set"), " | ",
+                            a(href := "/categories")("Categories")
+                        )
+                    ),
+                    tag("main")(body),
+                    footer()
+                )
+            ).render
 
         def setForm(categories: List[Category]): String =
-            val options = categories.map(p => s"""<option value="${p.category}">${p.category}</option>""").mkString
-            page(
-                "New course",
-                s"""<h2>New course</h2>
-                |<form method="post" action="/courses" enctype="multipart/form-data">
-                |    <label for="category">Category</label>
-                |    <select id="category" name="category">$options</select>
-                |    <label for="setName">Set-Name</label>
-                |    <input id="setName" name="setName" type="text"required>
-                |    <label for="setNumber">Set-Number</label>
-                |    <input id="setNumber" name="setNumber" type="number" required>
-                |    <label for="file">Set file (JSON or CSV)</label>
-                |    <input id="file" name="file" type="file" accept=".json,.csv" required>
-                |    <button type="submit">Save</button>
-                |    </form>
-                    """.stripMargin
-            )
-        def setRow(set: LegoSet, category: String, isLargest: Boolean): String =
+            page("New course", Seq(
+                h2("New course"),
+                form(method := "post", action := "/courses", enctype := "multipart/form-data")(
+                    label(attr("for") := "category")("Category"),
+                    select(id := "category", name := "category")(
+                        categories.map(c => option(value := c.category)(c.category))
+                    ),
+                    label(attr("for") := "setName")("Set-Name"),
+                    input(id := "setName", name := "setName", `type` := "text", required),
+                    label(attr("for") := "setNumber")("Set-Number"),
+                    input(id := "setNumber", name := "setNumber", `type` := "number", required),
+                    label(attr("for") := "file")("Set file (JSON or CSV)"),
+                    input(id := "file", name := "file", `type` := "file", accept := ".json,.csv", required),
+                    button(`type` := "submit")("Save")
+                )
+            ))
+
+        def setRow(set: LegoSet, category: String, isLargest: Boolean): Frag =
             val totalPieces = set.pieces.map(_.count).sum
-            val highlightClass = if isLargest then " class=\"most-pieces\"" else ""
-
-            s"""<tr$highlightClass>
-            |<td><a href="/sets/${set.number}">${set.number}</a></td>
-            |<td><a href="/sets/${set.number}">${set.name}</a></td>
-            |<td><a href="/sets/${set.number}">$category</a></td>
-            |<td><a href="/sets/${set.number}">$totalPieces</a></td>
-            |</tr>""".stripMargin
-        def overview(rows: List[(LegoSet, String)]): String =
-            val maxPieces = rows
-                .map { case (set, _) =>
-                    set.pieces.map(_.count).sum
-                }
-                .maxOption
-                .getOrElse(0)
-
-            val tableRows = rows
-                .map { case (set, category) =>
-                    val totalPieces = set.pieces.map(_.count).sum
-                    setRow(set, category, totalPieces == maxPieces)
-                }
-                .mkString("\n")
-
-            page(
-                "Categories",
-                s"""<h2>Categories</h2>
-                |<table class="main-table">
-                | <thead><tr><th>Set Number</th><th>Set Name</th><th>Category</th><th>Pieces</th></tr></thead>
-                | <tbody>$tableRows</tbody>
-                |</table>""".stripMargin
+            val rowClass = if isLargest then cls := "most-pieces" else cls := ""
+            val url = s"/sets/${set.number}"
+            tr(rowClass)(
+                td(a(href := url)(set.number)),
+                td(a(href := url)(raw(set.name))),
+                td(a(href := url)(category)),
+                td(a(href := url)(totalPieces))
             )
+
+        def overview(rows: List[(LegoSet, String)]): String =
+            val maxPieces = rows.map { case (set, _) => set.pieces.map(_.count).sum }.maxOption.getOrElse(0)
+            val tableRows = rows.map { case (set, category) =>
+                setRow(set, category, set.pieces.map(_.count).sum == maxPieces)
+            }
+            page("Categories", Seq(
+                h2("Categories"),
+                table(cls := "main-table")(
+                    thead(tr(th("Set Number"), th("Set Name"), th("Category"), th("Pieces"))),
+                    tbody(tableRows)
+                )
+            ))
 
     object Svg:
         def sizeSvg(sets: List[LegoSet], h: Int = 200, barW: Int = 70, gap: Int = 20): String =
             val w = sets.size * (barW + gap) + gap
             val most = sets.map(_.pieces.size).maxOption.getOrElse(1).max(1)
             val perPiece = h.toDouble / most
-            val bars = sets.zipWithIndex
-                .map { (c, i) =>
-                    val height = math.max(1, c.pieces.size * perPiece)
-                    s"""<rect x="${gap + i * (barW + gap)}" y="${h - height}" width="$barW" height="$height" fill="navy"/>"""
-                }
-                .mkString("\n ")
-            s"""<svg viewBox="0 0 $w $h" width="$w" height="$h">
-            | $bars
-            |</svg>""".stripMargin
+            val bars = sets.zipWithIndex.map { (set, i) =>
+                val height = math.max(1, set.pieces.size * perPiece)
+                tag("rect")(
+                    attr("x") := (gap + i * (barW + gap)).toString,
+                    attr("y") := (h - height).toString,
+                    attr("width") := barW.toString,
+                    attr("height") := height.toString,
+                    attr("fill") := "navy"
+                )
+            }
+            tag("svg")(
+                attr("viewBox") := s"0 0 $w $h",
+                attr("width") := w.toString,
+                attr("height") := h.toString
+            )(bars).render
 
     def setDetailed(set: LegoSet): String =
-        def pieceRow(piece: LegoPieceCount): String =
-            s"<tr><td>${piece.count}</td><td>${piece.piece.partNumber}</td><td>${piece.piece.price.get}</td><td>${round(piece.piece.price.get * piece.count)}</td></tr>"
-        def pieceTable(rows: String): String =
-            s"""<table><thead><tr><th>Count</th><th>Partnumber</th><th>Price per Piece</th><th>Total Price</th></tr></thead>
-               |<tbody>$rows</tbody></table>""".stripMargin
+        def pieceRow(piece: LegoPieceCount): Frag =
+            tr(
+                td(piece.count),
+                td(piece.piece.partNumber),
+                td(piece.piece.price.get),
+                td(round(piece.piece.price.get * piece.count))
+            )
 
-        val pieces = set.pieces.map(pieceRow).mkString("\n")
-        val total = round(set.pieces.map(f => f.count * f.piece.price.get).sum)
+        def pieceTable(rows: Seq[Frag]): Frag =
+            table(
+                thead(tr(th("Count"), th("Partnumber"), th("Price per Piece"), th("Total Price"))),
+                tbody(rows)
+            )
+
+        val total = round(set.pieces.map(p => p.count * p.piece.price.get).sum)
         val totalPieceCount = set.pieces.map(_.count).sum
         val canSplitTable = set.pieces.size >= 3
-        val splitTables =
-            if canSplitTable then
-                (0 until 3)
-                    .map { index =>
-                        val start = set.pieces.size * index / 3
-                        val end = set.pieces.size * (index + 1) / 3
-                        s"""<div class="piece-table-column">${pieceTable(
-                                set.pieces.slice(start, end).map(pieceRow).mkString("\n")
-                            )}</div>"""
-                    }
-                    .mkString("\n")
-            else ""
-        RawHTML.page(
-            s"Detailed View: $set.name",
-            s"""<article class="set-detail">
-                |<h2>Detailed View: ${set.name}</h2>
-                |<div class="set-detail-grid">
-                |<section class="detail-stat"><h3>Set number</h3><p>${set.number}</p></section>
-                |<section class="detail-stat"><h3>Piece types</h3><p>${set.pieces.size}</p></section>
-                |<section class="detail-stat"><h3>Total pieces</h3><p>$totalPieceCount</p></section>
-                |<section class="set-pieces${if canSplitTable then " split-on-wide" else ""}"><h3>Pieces</h3>
-                |<div class="piece-table-standard">${pieceTable(
-                  s"$pieces<tr></tr><tr><td></td><td></td><td><strong>Total:</strong></td><td>${total}</td></tr>"
-              )}</div>
-                |${
-                  if canSplitTable then s"""<div class="piece-table-columns">$splitTables</div>
-                    |<p class="piece-total"><strong>Total:</strong> $total</p>""".stripMargin
-                  else ""
-              }
-                |</section>
-                |</div>
-                |</article>""".stripMargin
+        val standardRows = set.pieces.map(pieceRow) ++ Seq(
+            tr(), tr(td(), td(), td(strong("Total:")), td(total))
         )
-        /*RawHTML.page(
-            s"Detailed View: $set.name",
-            s"""<article>
-                |<h2>Detailed View: ${set.name}</h2>
-                |<section><h3>Pieces</h3>
-                |<table><thead><tr><th>Count</th><th>Partnumber</th><th>Price per Piece</th><th>Total Price</th></tr></thead>
-                |<tbody>$pieces
-                |<tr></tr>
-                |<tr><td></td><td></td><td><strong>Total:</strong></td><td>${total}</td></tr>
-                |</tbody></table></section>
-                |
-                |<section><h3>Students per course</h3>${Svg.sizeSvg(allSets)}</section>
-                |</article>""".stripMargin
-        )
-         */
-    private def categoryRow(cat: Category): String =
-        s"<tr><td>${cat.category}</td><td>${cat.sets.flatMap(s => s.pieces.map(p => p.count)).sum}</td></tr>"
+        val splitTables = if canSplitTable then
+            (0 until 3).map { index =>
+                val start = set.pieces.size * index / 3
+                val end = set.pieces.size * (index + 1) / 3
+                div(cls := "piece-table-column")(pieceTable(set.pieces.slice(start, end).map(pieceRow)))
+            }
+        else Seq.empty
+
+        val wideTables = if canSplitTable then Seq(
+            div(cls := "piece-table-columns")(splitTables),
+            p(cls := "piece-total")(strong("Total:"), " ", total)
+        ) else Seq.empty
+
+        RawHTML.page(s"Detailed View: ${set.name}", Seq(
+            tag("article")(cls := "set-detail")(
+                h2("Detailed View: ", raw(set.name)),
+                div(cls := "set-detail-grid")(
+                    tag("section")(cls := "detail-stat")(h3("Set number"), p(set.number)),
+                    tag("section")(cls := "detail-stat")(h3("Piece types"), p(set.pieces.size)),
+                    tag("section")(cls := "detail-stat")(h3("Total pieces"), p(totalPieceCount)),
+                    tag("section")(cls := (if canSplitTable then "set-pieces split-on-wide" else "set-pieces"))(
+                        h3("Pieces"),
+                        div(cls := "piece-table-standard")(pieceTable(standardRows)),
+                        wideTables
+                    )
+                )
+            )
+        ))
+
+    private def categoryRow(cat: Category): Frag =
+        tr(td(cat.category), td(cat.sets.flatMap(s => s.pieces.map(_.count)).sum))
 
     def categoriesDetailed: String =
-        RawHTML.page(
-            "Categories",
-            s"""<h2>Categories</h2>
-            |<table>
-            | <thead><tr><th>Category</th><th>Total Piece Count</th></tr></thead>
-            | <tbody>${db.categories.map(f => categoryRow(f)).mkString("\n")}</tbody>
-            |</table>""".stripMargin
-        )
+        RawHTML.page("Categories", Seq(
+            h2("Categories"),
+            table(cls := "main-table")(
+                thead(tr(th("Category"), th("Total Piece Count"))),
+                tbody(db.categories.map(categoryRow))
+            )
+        ))
+
     def escapeHtml(s: String): String =
         s.flatMap {
             case '&'  => "&amp;"

@@ -1,6 +1,7 @@
 package utility.http.html
 
 import classes.Category
+import scalatags.Text.all.stringFrag
 
 object Html extends cask.Routes:
     // Imports
@@ -37,7 +38,7 @@ object Html extends cask.Routes:
     def getSet(number: Int) =
         db.sets.find(_.number == number) match
             case Some(set) => sendHtmlOutput(html.setDetailed(set))
-            case None      => sendHtmlOutput(html.RawHTML.page("Not found", s"No LEGO set with number $number"), 404)
+            case None      => sendHtmlOutput(html.RawHTML.page("Not found", Seq(scalatags.Text.all.p(s"No LEGO set with number $number"))), 404)
     @cask.get("/categories")
     def categories() = sendHtmlOutput(html.categoriesDetailed)
 
