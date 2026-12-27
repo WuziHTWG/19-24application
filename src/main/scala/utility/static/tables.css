@@ -1,0 +1,81 @@
+td {
+    position: relative;
+    text-align: center;
+}
+
+th {
+    text-align: center;
+}
+
+td a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+td a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.main-table {
+    border: 1px solid currentColor;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.main-table th,
+.main-table td {
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    padding: 0.5rem;
+    text-align: right;
+}
+
+.main-table tr > :last-child {
+    border-right: 0;
+}
+
+.main-table tbody tr:last-child > td {
+    border-bottom: 0;
+}
+
+.main-table tr.most-pieces {
+    font-weight: bold;
+}
+
+.set-pieces {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.set-pieces table {
+    width: 100%;
+    border: 1px solid currentColor;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.set-pieces th,
+.set-pieces td {
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+}
+
+.set-pieces tr > :last-child {
+    border-right: 0;
+}
+
+.set-pieces tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.piece-table-columns,
+.piece-total {
+    display: none;
+}

@@ -1,0 +1,79 @@
+header {
+    background-color: lightcoral;
+}
+
+.main-table tr.most-pieces {
+    background-color: gold;
+}
+
+.category-badge {
+    color: white;
+}
+
+.main-table a:has(.category-badge) {
+    color: inherit;
+}
+
+.badge-city {
+    background-color: #2563eb;
+}
+
+.badge-technic {
+    background-color: #facc15;
+    color: black;
+}
+
+.badge-default {
+    background-color: #64748b;
+}
+
+.bar-track {
+    background-color: #ccc;
+}
+
+.bar-fill {
+    background-color: #009e93;
+}
+.piece-type-ratio progress {
+    accent-color: #009e93;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: rgb(46, 45, 45);
+        color: white;
+    }
+
+    a {
+        color: white;
+    }
+
+    tr {
+        border-width: 10px;
+        border-color: white;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #1e293b;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: rgb(255, 255, 255);
+        color: black;
+    }
+
+    a {
+        color: black;
+    }
+
+    tr {
+        border-width: 10px;
+        border-color: black;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+}
